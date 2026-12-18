@@ -90,3 +90,5 @@ input:focus, select:focus { outline: 2px solid var(--blue); outline-offset: -1px
 .chip-s { background: var(--panel-2); border: 1px solid var(--border); border-radius: 99px; padding: .1rem .6rem; }
 .prodi { margin: 0; padding-left: 1.2rem; columns: 2; font-size: .85rem; } .prodi li.cocok { color: var(--green); font-weight: 600; }
 @media (max-width: 760px) { .prodi { columns: 1; } }
+
+input[type=checkbox] { width: auto; }

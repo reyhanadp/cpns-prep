@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FILTER_AWAL, JENJANG, cari, prodiCocok, rupiah, type Dataset, type Filter } from '../lib/formasi';
+import { BIDANG, FILTER_AWAL, JENJANG, cari, prodiCocok, rupiah, type Dataset, type Filter } from '../lib/formasi';
 import { useStored } from '../lib/storage';
 
 const HALAMAN = 30;
@@ -7,7 +7,9 @@ const HALAMAN = 30;
 export function Formasi() {
   const [d, setD] = useState<Dataset | null>(null);
   const [err, setErr] = useState('');
-  const [f, setF] = useStored<Filter>('cpns-formasi-filter', FILTER_AWAL);
+  const [fTersimpan, setF] = useStored<Filter>('cpns-formasi-filter-v2', FILTER_AWAL);
+  const f: Filter = { ...FILTER_AWAL, ...fTersimpan };
+  const [lanjut, setLanjut] = useState(false);
   const [tampil, setTampil] = useState(HALAMAN);
   const [buka, setBuka] = useState<number | null>(null);
 
@@ -19,7 +21,7 @@ export function Formasi() {
   }, []);
 
   const hasil = useMemo(() => (d ? cari(d, f) : []), [d, f]);
-  const prodiOk = useMemo(() => (d ? prodiCocok(d, f.jenjang, f.jurusan) : null), [d, f.jenjang, f.jurusan]);
+  const prodiOk = useMemo(() => (d ? prodiCocok(d, f.jenjang, f.jurusan, f.bidang) : null), [d, f.jenjang, f.jurusan, f.bidang]);
   const totalKebutuhan = useMemo(() => hasil.reduce((a, h) => a + h.jumlah, 0), [hasil]);
   const set = (p: Partial<Filter>) => { setF({ ...f, ...p }); setTampil(HALAMAN); setBuka(null); };
 
@@ -35,46 +37,66 @@ export function Formasi() {
           Selalu cek ulang persyaratan resmi di <a className="link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noreferrer">sscasn.bkn.go.id</a>.
         </p>
         <div className="form-grid">
-          <label>Umur Anda (tahun)
-            <input type="number" min={15} max={70} value={f.umur} onChange={(e) => set({ umur: e.target.value })} placeholder="mis. 27" />
+          <label>Umur Anda
+            <input type="number" min={15} max={70} value={f.umur} onChange={(e) => set({ umur: e.target.value })} placeholder="mis. 29" />
           </label>
-          <label>Jenjang pendidikan
+          <label>Pendidikan terakhir
             <select value={f.jenjang} onChange={(e) => set({ jenjang: e.target.value })}>
               {JENJANG.map((j) => <option key={j.v} value={j.v}>{j.label}</option>)}
             </select>
           </label>
-          <label>Jurusan / bidang
-            <input value={f.jurusan} onChange={(e) => set({ jurusan: e.target.value })} placeholder="mis. informatika, hukum, akuntansi" />
+          <label>Bidang / jurusan
+            <select value={f.bidang} onChange={(e) => set({ bidang: e.target.value })}>
+              <option value="">Semua bidang</option>
+              {BIDANG.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+            </select>
           </label>
-          <label>Nama jabatan
-            <input value={f.jabatan} onChange={(e) => set({ jabatan: e.target.value })} placeholder="mis. analis, auditor" />
-          </label>
-          <label>Lokasi (kata kunci)
+          <label>Lokasi (opsional)
             <input value={f.lokasi} onChange={(e) => set({ lokasi: e.target.value })} placeholder="mis. Yogyakarta, Kalimantan" />
           </label>
-          <label>Instansi
-            <select value={f.instansi} onChange={(e) => set({ instansi: e.target.value })}>
-              <option value="">Semua instansi</option>
-              {[...d.instansi].sort().map((i) => <option key={i} value={i}>{i}</option>)}
-            </select>
-          </label>
-          <label>Jenis pengadaan
-            <select value={f.pengadaan} onChange={(e) => set({ pengadaan: e.target.value })}>
-              <option value="">CPNS & PPPK</option><option value="CPNS">CPNS</option><option value="PPPK">PPPK</option>
-            </select>
-          </label>
-          <label>Jenis formasi
-            <select value={f.jenis} onChange={(e) => set({ jenis: e.target.value })}>
-              <option value="">Semua</option>
-              {d.jenis.map((j) => <option key={j} value={j}>{j}</option>)}
-            </select>
-          </label>
-          <label>Urutkan
-            <select value={f.urut} onChange={(e) => set({ urut: e.target.value as Filter['urut'] })}>
-              <option value="kebutuhan">Kebutuhan terbanyak</option><option value="gaji">Penghasilan tertinggi</option><option value="instansi">Instansi (A–Z)</option>
-            </select>
-          </label>
         </div>
+        {BIDANG.find((b) => b.id === f.bidang)?.jabatan && (
+          <label className="check">
+            <input type="checkbox" checked={f.inti} onChange={(e) => set({ inti: e.target.checked })} /> Hanya jabatan inti bidang ini (mis. Pranata Komputer, bukan Auditor/Statistisi)
+          </label>
+        )}
+        <p className="muted small">
+          Menampilkan: {f.pengadaan === 'CPNS' ? 'CPNS' : f.pengadaan === 'PPPK' ? 'PPPK' : 'CPNS & PPPK'} · {f.jenis ? `formasi ${f.jenis.toLowerCase()}` : 'semua jenis formasi'}
+          {f.umur ? ` · usia ${f.umur}` : ''}{f.jenjang ? ` · ${f.jenjang}` : ''}{f.bidang ? ` · ${BIDANG.find((b) => b.id === f.bidang)?.label}` : ''}
+        </p>
+        <button className="btn small" style={{ alignSelf: 'flex-start' }} onClick={() => setLanjut(!lanjut)}>{lanjut ? '▲ Sembunyikan filter lanjutan' : '▼ Filter lanjutan'}</button>
+        {lanjut && (
+          <div className="form-grid">
+            <label>Jurusan (ketik sendiri)
+              <input value={f.jurusan} onChange={(e) => set({ jurusan: e.target.value, bidang: '' })} placeholder="mis. teknik geodesi" />
+            </label>
+            <label>Nama jabatan
+              <input value={f.jabatan} onChange={(e) => set({ jabatan: e.target.value })} placeholder="mis. analis, auditor" />
+            </label>
+            <label>Instansi
+              <select value={f.instansi} onChange={(e) => set({ instansi: e.target.value })}>
+                <option value="">Semua instansi</option>
+                {[...d.instansi].sort().map((i) => <option key={i} value={i}>{i}</option>)}
+              </select>
+            </label>
+            <label>Jenis pengadaan
+              <select value={f.pengadaan} onChange={(e) => set({ pengadaan: e.target.value })}>
+                <option value="">CPNS & PPPK</option><option value="CPNS">CPNS</option><option value="PPPK">PPPK</option>
+              </select>
+            </label>
+            <label>Jenis formasi
+              <select value={f.jenis} onChange={(e) => set({ jenis: e.target.value })}>
+                <option value="">Semua</option>
+                {d.jenis.map((j) => <option key={j} value={j}>{j}</option>)}
+              </select>
+            </label>
+            <label>Urutkan
+              <select value={f.urut} onChange={(e) => set({ urut: e.target.value as Filter['urut'] })}>
+                <option value="kebutuhan">Kebutuhan terbanyak</option><option value="gaji">Penghasilan tertinggi</option><option value="instansi">Instansi (A–Z)</option>
+              </select>
+            </label>
+          </div>
+        )}
         <div className="row between">
           <b>{hasil.length.toLocaleString('id-ID')} formasi · {totalKebutuhan.toLocaleString('id-ID')} kebutuhan</b>
           <button className="btn" onClick={() => { setF(FILTER_AWAL); setTampil(HALAMAN); }}>Reset filter</button>

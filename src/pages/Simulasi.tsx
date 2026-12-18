@@ -74,6 +74,9 @@ function Sesi({ paket, onUlang }: { paket: Soal[]; onUlang: () => void }) {
             ))}
           </div>
           <p>Total: <b>{hasil.total}</b> / 550 · Waktu terpakai {fmt(DURASI_SIMULASI_MENIT * 60 - Math.max(sisa, 0))}</p>
+          <p className="muted small">
+            Pembanding: peserta CPNS 2024 jabatan Pranata Komputer yang lolos SKD (contoh Setneg, 24 peserta) bernilai sekitar 340–460, median ±393. Total Anda {hasil.total}{hasil.total >= 393 ? ' di atas median tersebut.' : hasil.total >= 311 ? ' di atas ambang minimum tetapi di bawah median.' : ' masih di bawah ambang minimum 311.'}
+          </p>
           <button className="btn primary" onClick={onUlang}>Simulasi baru</button>
         </section>
         <h3>Review jawaban</h3>

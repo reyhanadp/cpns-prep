@@ -16,8 +16,24 @@ export const JENJANG = [
   { v: 'PROFESI', label: 'Profesi / Dokter / Ners / Spesialis' },
 ] as const;
 
+export const BIDANG: { id: string; label: string; kata: string[]; jabatan?: string[] }[] = [
+  { id: 'it', label: 'IT / Developer / Komputer', kata: ['informatika', 'ilmu komputer', 'sistem informasi', 'teknologi informasi', 'teknik komputer', 'rekayasa perangkat lunak', 'sains data', 'ilmu data', 'keamanan siber'], jabatan: ['komputer', 'teknologi informasi', 'informatika', 'sandi', 'siber', 'data', 'spbe', 'sistem informasi', 'pengembang aplikasi'] },
+  { id: 'hukum', label: 'Hukum', kata: ['hukum'], jabatan: ['hukum', 'perancang peraturan', 'peraturan perundang'] },
+  { id: 'keuangan', label: 'Akuntansi / Keuangan / Ekonomi', kata: ['akuntansi', 'keuangan', 'ekonomi', 'perbankan'] },
+  { id: 'manajemen', label: 'Manajemen / Administrasi / Pemerintahan', kata: ['manajemen', 'administrasi', 'ilmu pemerintahan', 'ilmu politik', 'kebijakan publik'] },
+  { id: 'statistik', label: 'Statistik / Matematika', kata: ['statistik', 'matematika', 'aktuaria'], jabatan: ['statistisi', 'statistik'] },
+  { id: 'sipil', label: 'Teknik Sipil / Arsitektur / Wilayah', kata: ['teknik sipil', 'arsitektur', 'perencanaan wilayah', 'planologi', 'teknik lingkungan'] },
+  { id: 'teknik', label: 'Teknik Elektro / Mesin / Industri', kata: ['teknik elektro', 'teknik mesin', 'teknik industri', 'teknik kimia', 'elektronika', 'telekomunikasi'] },
+  { id: 'kesehatan', label: 'Kesehatan / Kedokteran / Farmasi', kata: ['kedokteran', 'keperawatan', 'kesehatan masyarakat', 'farmasi', 'gizi', 'kebidanan', 'ners'] },
+  { id: 'pendidikan', label: 'Pendidikan / Guru', kata: ['pendidikan'] },
+  { id: 'agro', label: 'Pertanian / Kehutanan / Kelautan', kata: ['pertanian', 'kehutanan', 'perikanan', 'kelautan', 'peternakan', 'agribisnis', 'agroteknologi'] },
+  { id: 'komunikasi', label: 'Komunikasi / Humas / Bahasa', kata: ['komunikasi', 'hubungan masyarakat', 'jurnalistik', 'sastra', 'bahasa'] },
+  { id: 'psikologi', label: 'Psikologi / Sosial', kata: ['psikologi', 'sosiologi', 'kesejahteraan sosial', 'antropologi'] },
+];
+
 export type Filter = {
   umur: string;
+  bidang: string; // id dari BIDANG, '' = pakai kolom jurusan
   jenjang: string;
   jurusan: string;
   jabatan: string;
@@ -26,8 +42,9 @@ export type Filter = {
   pengadaan: string;
   jenis: string;
   urut: 'kebutuhan' | 'gaji' | 'instansi';
+  inti: boolean; // hanya jabatan inti bidang terpilih
 };
-export const FILTER_AWAL: Filter = { umur: '', jenjang: '', jurusan: '', jabatan: '', lokasi: '', instansi: '', pengadaan: '', jenis: 'UMUM', urut: 'kebutuhan' };
+export const FILTER_AWAL: Filter = { umur: '', bidang: '', jenjang: 'S-1', jurusan: '', jabatan: '', lokasi: '', instansi: '', pengadaan: 'CPNS', jenis: 'UMUM', urut: 'kebutuhan', inti: false };
 
 export const jenjangProdi = (p: string): string => {
   if (/^S-1\b/.test(p)) return 'S-1';
@@ -42,14 +59,15 @@ export const jenjangProdi = (p: string): string => {
 const kata = (s: string) => s.toLowerCase().split(/\s+/).filter(Boolean);
 
 /** Indeks prodi yang cocok jenjang+jurusan. null = tanpa filter pendidikan. */
-export function prodiCocok(d: Dataset, jenjang: string, jurusan: string): Set<number> | null {
+export function prodiCocok(d: Dataset, jenjang: string, jurusan: string, bidang = ''): Set<number> | null {
   const ks = kata(jurusan);
-  if (!jenjang && ks.length === 0) return null;
+  const preset = BIDANG.find((b) => b.id === bidang)?.kata ?? null;
+  if (!jenjang && ks.length === 0 && !preset) return null;
   const set = new Set<number>();
   d.prodi.forEach((p, i) => {
     if (jenjang && jenjangProdi(p) !== jenjang) return;
     const low = p.toLowerCase();
-    if (ks.every((k) => low.includes(k))) set.add(i);
+    if (preset ? preset.some((k) => low.includes(k)) : ks.every((k) => low.includes(k))) set.add(i);
   });
   return set;
 }
@@ -58,8 +76,9 @@ export type Hasil = { idx: number; jumlah: number; gajiMax: number };
 
 export function cari(d: Dataset, f: Filter): Hasil[] {
   const umur = f.umur ? Number(f.umur) : null;
-  const prodi = prodiCocok(d, f.jenjang, f.jurusan);
+  const prodi = prodiCocok(d, f.jenjang, f.jurusan, f.bidang);
   const kJab = kata(f.jabatan);
+  const jabInti = f.inti ? (BIDANG.find((b) => b.id === f.bidang)?.jabatan ?? null) : null;
   const kLok = kata(f.lokasi);
   const insIdx = f.instansi ? d.instansi.indexOf(f.instansi) : -1;
   const pgIdx = f.pengadaan === 'CPNS' ? -2 : f.pengadaan === 'PPPK' ? -3 : -1;
@@ -74,6 +93,7 @@ export function cari(d: Dataset, f: Filter): Hasil[] {
     if (pgIdx === -3 && !d.pengadaan[pg].startsWith('PPPK')) return;
     if (prodi && !ps.some((p) => prodi.has(p))) return;
     if (kJab.length) { const j = d.jabatan[jab].toLowerCase(); if (!kJab.every((k) => j.includes(k))) return; }
+    if (jabInti) { const j = d.jabatan[jab].toLowerCase(); if (!jabInti.some((k) => j.includes(k))) return; }
     if (kLok.length) { const l = d.lokasi[lok].toLowerCase(); if (!kLok.every((k) => l.includes(k))) return; }
     hasil.push({ idx, jumlah, gajiMax: gmax });
   });

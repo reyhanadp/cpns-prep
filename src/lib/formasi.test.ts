@@ -14,6 +14,8 @@ const d: Dataset = {
   ],
 };
 
+const A = { ...FILTER_AWAL, jenjang: '', pengadaan: '' };
+
 describe('formasi', () => {
   it('jenjangProdi', () => {
     expect(jenjangProdi('S-1 GIZI')).toBe('S-1');
@@ -22,18 +24,28 @@ describe('formasi', () => {
     expect(jenjangProdi('PROFESI NERS')).toBe('PROFESI');
   });
   it('filter umur dan jenis', () => {
-    expect(cari(d, { ...FILTER_AWAL, umur: '36' }).map((h) => h.idx)).toEqual([2, 1]);
-    expect(cari(d, { ...FILTER_AWAL, jenis: '' }).length).toBe(4);
-    expect(cari(d, FILTER_AWAL).length).toBe(3);
+    expect(cari(d, { ...A, umur: '36' }).map((h) => h.idx)).toEqual([2, 1]);
+    expect(cari(d, { ...A, jenis: '' }).length).toBe(4);
+    expect(cari(d, A).length).toBe(3);
   });
   it('filter jenjang + jurusan', () => {
-    expect(cari(d, { ...FILTER_AWAL, jenjang: 'S-1', jurusan: 'informatika' }).map((h) => h.idx)).toEqual([0]);
-    expect(cari(d, { ...FILTER_AWAL, jurusan: 'informasi' }).map((h) => h.idx)).toEqual([0]);
-    expect(cari(d, { ...FILTER_AWAL, jenjang: 'D-III' }).map((h) => h.idx)).toEqual([1]);
+    expect(cari(d, { ...A, jenjang: 'S-1', jurusan: 'informatika' }).map((h) => h.idx)).toEqual([0]);
+    expect(cari(d, { ...A, jurusan: 'informasi' }).map((h) => h.idx)).toEqual([0]);
+    expect(cari(d, { ...A, jenjang: 'D-III' }).map((h) => h.idx)).toEqual([1]);
+  });
+  it('filter bidang (OR kata kunci)', () => {
+    expect(cari(d, { ...A, bidang: 'it' }).map((h) => h.idx)).toEqual([0]);
+    expect(cari(d, { ...A, bidang: 'hukum' }).map((h) => h.idx)).toEqual([2]);
+    expect(cari(d, { ...A, bidang: 'keuangan' }).map((h) => h.idx)).toEqual([1]);
+  });
+  it('jabatan inti bidang', () => {
+    expect(cari(d, { ...A, bidang: 'hukum', inti: true }).length).toBe(0);
+    expect(cari(d, { ...A, bidang: 'it', inti: true }).map((h) => h.idx)).toEqual([0]);
+    expect(cari(d, { ...A, bidang: 'it', inti: false }).map((h) => h.idx)).toEqual([0]);
   });
   it('filter pengadaan, lokasi, jabatan', () => {
-    expect(cari(d, { ...FILTER_AWAL, pengadaan: 'PPPK' }).map((h) => h.idx)).toEqual([2]);
-    expect(cari(d, { ...FILTER_AWAL, lokasi: 'aceh' }).length).toBe(2);
-    expect(cari(d, { ...FILTER_AWAL, jabatan: 'analis' }).map((h) => h.idx)).toEqual([0]);
+    expect(cari(d, { ...A, pengadaan: 'PPPK' }).map((h) => h.idx)).toEqual([2]);
+    expect(cari(d, { ...A, lokasi: 'aceh' }).length).toBe(2);
+    expect(cari(d, { ...A, jabatan: 'analis' }).map((h) => h.idx)).toEqual([0]);
   });
 });
