@@ -1,0 +1,17 @@
+import { buatTKPUrut } from '../types';
+
+export default buatTKPUrut('Sosial Budaya', 'tkp-sos2', [
+  ['Tetangga Anda berbeda suku dan sering mengadakan upacara adat yang ramai. Anda...', ['Menghormati, ikut membantu bila diundang, dan berkomunikasi baik dengan mereka', 'Menghormati dan tidak mengganggu', 'Meminta mereka mengecilkan suara', 'Menegur keras', 'Melapor ke aparat'], 'Toleransi budaya.'],
+  ['Di kantor ada rekan penyandang disabilitas. Anda...', ['Memberi dukungan sesuai kebutuhan dan memperlakukannya setara', 'Memperlakukan seperti rekan lain', 'Membantu berlebihan', 'Menjauhinya', 'Mengejeknya'], 'Inklusi.'],
+  ['Warga kampung menolak program pemerintah karena tradisi. Anda...', ['Berdialog dengan tokoh adat, menjelaskan manfaat, dan mencari penyesuaian yang menghormati tradisi', 'Menjelaskan manfaat', 'Melaporkan penolakan', 'Memaksakan program', 'Menghentikan program'], 'Pendekatan kultural.'],
+  ['Rekan Anda sedang berduka karena kehilangan keluarga. Anda...', ['Melayat, memberi dukungan, dan membantu mengerjakan tugasnya sementara', 'Melayat dan memberi dukungan', 'Mengucapkan belasungkawa lewat pesan', 'Meminta ia tetap bekerja', 'Tidak peduli'], 'Empati.'],
+  ['Ada warga baru berbeda agama pindah ke lingkungan Anda. Anda...', ['Menyambut, memperkenalkan lingkungan, dan mengajak aktivitas bersama', 'Menyambut dengan ramah', 'Bersikap biasa', 'Menjaga jarak', 'Menolak keberadaannya'], 'Keramahan sosial.'],
+  ['Gotong royong membangun jembatan desa membutuhkan tenaga tambahan. Anda...', ['Mengajak warga dan ikut bekerja langsung', 'Ikut bekerja langsung', 'Menyumbang dana', 'Menonton', 'Beralasan sibuk'], 'Partisipasi sosial.'],
+  ['Tradisi lokal memiliki unsur yang bertentangan dengan hukum. Anda...', ['Berdialog dengan tokoh adat dan mencari bentuk yang sesuai hukum tanpa menghapus makna budaya', 'Mengingatkan tokoh adat soal hukum', 'Membiarkan', 'Melarang keras', 'Ikut melanggar'], 'Menyeimbangkan hukum dan budaya.'],
+  ['Anda melihat perundungan terhadap siswa di lingkungan sekolah dekat rumah. Anda...', ['Menghentikan, melindungi korban, dan melapor ke guru/orang tua', 'Menghentikan dan menasihati pelaku', 'Melapor ke guru', 'Menonton', 'Merekam untuk disebarkan'], 'Perlindungan anak.'],
+  ['Kegiatan donor darah diselenggarakan di kantor. Anda...', ['Ikut mendonor dan mengajak rekan lain', 'Ikut mendonor', 'Menyebarkan informasi', 'Beralasan takut', 'Tidak peduli'], 'Kepedulian sosial.'],
+  ['Anda melihat sampah menumpuk di lingkungan. Anda...', ['Mengajak warga bergotong royong, mengatur jadwal, dan berkoordinasi dengan petugas', 'Membersihkan bersama beberapa warga', 'Membersihkan sendiri', 'Melapor ke RT', 'Membiarkan'], 'Kepedulian lingkungan.'],
+  ['Teman dari budaya lain mengundang Anda makan dengan menu yang tidak biasa. Anda...', ['Menerima dengan terbuka, mencicipi sewajarnya, dan menghormati sesuai keyakinan', 'Menerima undangan dan menyesuaikan', 'Hadir tetapi tidak makan', 'Menolak dengan halus', 'Mengejek menunya'], 'Sikap terbuka.'],
+  ['Anda mendapati tetangga kekurangan makanan. Anda...', ['Membantu langsung, mengajak warga, dan menghubungkan dengan program bantuan', 'Membantu langsung', 'Memberi tahu aparat desa', 'Menunggu orang lain', 'Mengabaikan'], 'Solidaritas.'],
+  ['Pertandingan antarkampung memanas dan nyaris ricuh. Anda...', ['Menenangkan massa, melibatkan tokoh, dan mengajak sportif', 'Menenangkan pihak terdekat', 'Memanggil aparat', 'Menjauh', 'Ikut memanas-manasi'], 'Menjaga kerukunan.'],
+]);

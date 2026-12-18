@@ -1,0 +1,14 @@
+import { buatTKPUrut } from '../types';
+
+export default buatTKPUrut('Teknologi Informasi & Komunikasi', 'tkp-tik2', [
+  ['Anda perlu mengirim berkas besar ke instansi lain. Anda...', ['Menggunakan layanan berbagi berkas resmi dengan tautan berkata sandi dan tenggat akses', 'Menggunakan layanan resmi', 'Mengirim lewat email biasa', 'Mengirim lewat pesan pribadi', 'Mengirim ke grup umum'], 'Keamanan berkas.'],
+  ['Rekan Anda menyimpan data pelayanan di flashdisk pribadi. Anda...', ['Mengingatkan risikonya dan membantu memindahkan ke penyimpanan resmi terenkripsi', 'Mengingatkan risikonya', 'Melapor ke atasan', 'Membiarkan', 'Meminjam flashdisk'], 'Tata kelola data.'],
+  ['Aplikasi baru mengharuskan verifikasi dua langkah. Anda...', ['Mengaktifkannya segera dan menyarankan rekan melakukan hal sama', 'Mengaktifkannya', 'Menunda karena merepotkan', 'Memakai akun rekan', 'Menolak'], 'Keamanan akun.'],
+  ['Anda ingin mengunduh aplikasi tidak resmi untuk mempermudah pekerjaan. Anda...', ['Meminta persetujuan tim IT dan memakai aplikasi yang telah disetujui', 'Memeriksa ulasan lalu mengunduh', 'Mengunduh dan memakainya', 'Mengunduh di perangkat kantor', 'Membagikan ke rekan'], 'Kepatuhan IT.'],
+  ['Anda ditugasi membuat dasbor kinerja. Anda...', ['Menentukan indikator bersama pengguna, membangun dasbor sederhana, dan menguji', 'Membuat dasbor dari template', 'Menyusun tabel biasa', 'Menunda', 'Menolak'], 'Pemanfaatan data.'],
+  ['Server layanan mengalami gangguan di jam sibuk. Anda...', ['Menginformasikan pengguna, mengaktifkan prosedur cadangan, dan memantau pemulihan', 'Menghubungi tim server dan menunggu', 'Meminta pengguna menunggu', 'Menutup layanan', 'Menyalahkan tim server'], 'Manajemen insiden.'],
+  ['Anda mengelola akun media sosial resmi instansi. Anda...', ['Memverifikasi informasi, memakai bahasa santun, dan menjawab komentar sesuai pedoman', 'Memposting informasi akurat', 'Memposting cepat tanpa cek', 'Membalas dengan emosi', 'Membiarkan komentar'], 'Etika komunikasi publik.'],
+  ['Anda menemukan data pribadi warga terbuka di situs instansi. Anda...', ['Segera melapor, meminta penurunan data, dan membantu pengamanan', 'Melapor ke pengelola', 'Mengabaikan', 'Menyalin data', 'Menyebarkan temuan'], 'Pelindungan data pribadi.'],
+  ['Rapat daring Anda terganggu karena suara bising. Anda...', ['Menonaktifkan mikrofon saat tidak berbicara dan mengingatkan peserta dengan sopan', 'Menonaktifkan mikrofon', 'Tetap berbicara', 'Keluar rapat', 'Memarahi peserta'], 'Etika rapat daring.'],
+  ['Anda perlu membuat panduan penggunaan sistem untuk pengguna awam. Anda...', ['Menyusun panduan bergambar singkat dan menguji pada calon pengguna', 'Menyusun panduan bergambar', 'Menulis panduan teknis', 'Meminta pengguna bertanya', 'Tidak membuat panduan'], 'Pengguna sebagai pusat.'],
+]);

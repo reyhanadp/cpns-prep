@@ -1,0 +1,14 @@
+import { buatTKPUrut } from '../types';
+
+export default buatTKPUrut('Anti Radikalisme', 'tkp-rad2', [
+  ['Seorang rekan mengajak membentuk kelompok kajian yang eksklusif dan menolak pandangan lain. Anda...', ['Menolak, mengajak diskusi terbuka dengan beragam sudut pandang, dan melapor bila mengarah ke paham radikal', 'Menolak dan memberi alasan', 'Hadir sekali untuk melihat', 'Mengabaikan', 'Bergabung'], 'Menjaga keterbukaan.'],
+  ['Anda melihat stiker/poster yang mengajak anti-Pancasila di tempat umum. Anda...', ['Melaporkan ke aparat setempat dan mengajak warga memperkuat nilai kebangsaan', 'Melaporkan ke aparat', 'Mencopot sendiri', 'Membiarkan', 'Memotret dan menyebarkan'], 'Melindungi ideologi.'],
+  ['Pengajar di lingkungan Anda mengajarkan kebencian terhadap pemeluk agama lain. Anda...', ['Meluruskan secara santun, melapor ke tokoh/penyelenggara, dan mengajak orang tua murid berdialog', 'Melapor ke tokoh masyarakat', 'Mengabaikan', 'Menghindari tempat tersebut', 'Mendukung'], 'Pencegahan intoleransi.'],
+  ['Anda diajak mengikuti aksi massa yang menuntut perubahan dasar negara dengan cara kekerasan. Anda...', ['Menolak, mengingatkan bahaya, dan menyalurkan aspirasi lewat jalur konstitusional', 'Menolak', 'Mengamati', 'Ikut serta', 'Memprovokasi'], 'Aspirasi damai.'],
+  ['Media sosial Anda dipenuhi konten yang memecah belah. Anda...', ['Memilih sumber terpercaya, melaporkan konten bermasalah, dan membagikan konten positif', 'Memilih sumber terpercaya', 'Mengabaikan', 'Berdebat panas', 'Menyebarkan'], 'Literasi digital.'],
+  ['Murid di sekolah tempat Anda mengajar menyatakan membenci kelompok tertentu. Anda...', ['Mengajak berdialog, menjelaskan keberagaman, dan menggandeng orang tua', 'Menegur murid', 'Membiarkan', 'Memarahinya', 'Membenarkan'], 'Pendidikan toleransi.'],
+  ['Kerabat Anda mulai menyebarkan teori konspirasi yang memicu kebencian. Anda...', ['Mendengarkan, memberi fakta, dan menyarankan sumber informasi yang kredibel', 'Mengoreksi dengan fakta', 'Menghindar', 'Membiarkan', 'Mempercayai'], 'Dialog persuasif.'],
+  ['Ada grup pesan yang meminta dana untuk gerakan yang menolak Pancasila. Anda...', ['Menolak, keluar dari grup, dan melaporkan ke pihak berwenang', 'Keluar dari grup dan menolak', 'Mengabaikan', 'Menyumbang sedikit', 'Menyumbang'], 'Menjauhi gerakan ekstrem.'],
+  ['Atasan meminta Anda memberi materi bela negara. Anda...', ['Menyusun materi berbasis Pancasila dengan contoh aktual dan metode interaktif', 'Menyusun materi sederhana', 'Menyalin materi lama', 'Meminta orang lain', 'Menolak'], 'Edukasi kebangsaan.'],
+  ['Teman Anda terpengaruh narasi kebencian setelah bergabung dalam komunitas daring tertutup. Anda...', ['Menjalin komunikasi, mengajak aktivitas positif, dan melibatkan konselor/tokoh bila perlu', 'Mengajak bicara dan memberi nasihat', 'Memutus pertemanan', 'Membiarkan', 'Bergabung'], 'Pendampingan.'],
+]);

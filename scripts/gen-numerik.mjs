@@ -27,7 +27,7 @@ function opsi(benar, distraktor, fmt = String) {
 
 const out = { deret: [], hitung: [], cerita: [], banding: [], figural: [] };
 const seen = new Set();
-const pushU = (k, row) => { const key = k + '|' + (Array.isArray(row) ? row[0] : row.q + row.gambar); if (seen.has(key)) return false; seen.add(key); out[k].push(row); return true; };
+const pushU = (k, row) => { const key = k + '|' + (Array.isArray(row) ? row[0] : row.q + row.gambar + JSON.stringify(row.opsi)); if (seen.has(key)) return false; seen.add(key); out[k].push(row); return true; };
 
 // ---------- DERET ANGKA ----------
 function deret() {
@@ -105,8 +105,7 @@ const strip = (items) => `<div class="fig-strip">${items.map((s) => svg(s)).join
 const optsFig = (items) => items.map((s) => svg(s));
 
 function figural() {
-  const t = ri(0, 2);
-  const labels = (items, idx) => [items, idx];
+  const t = ri(0, 5);
   if (t === 0) {
     const step = pick([45, 90]), start = pick([0, 90, 180]);
     const n = ri(3, 4);
@@ -123,16 +122,48 @@ function figural() {
     if (ansN > 5) return figural();
     const all = shuffle([1, 2, 3, 4, 5].filter((x) => x !== ansN).slice(0, 4).concat(ansN));
     pushU('figural', { q: 'Jumlah titik bertambah satu pada tiap langkah. Gambar manakah yang melengkapi deret?', gambar: strip(frames), opsi: optsFig(all.map((d) => dots(d))), jawaban: all.indexOf(ansN), why: `Jumlah titik naik 1 tiap langkah; gambar berikutnya memiliki ${ansN} titik.` });
-  } else {
+  } else if (t === 2) {
     const start = ri(3, 5);
     const frames = Array.from({ length: 3 }, (_, i) => poly(start + i));
     const ansS = start + 3;
     if (ansS > 8) return figural();
     const all = shuffle([3, 4, 5, 6, 7, 8, 9].filter((x) => x !== ansS).slice(0, 4).concat(ansS));
     pushU('figural', { q: 'Jumlah sisi bangun bertambah satu pada tiap langkah. Gambar manakah yang melengkapi deret?', gambar: strip(frames), opsi: optsFig(all.map((d) => poly(d))), jawaban: all.indexOf(ansS), why: `Jumlah sisi bangun naik 1 tiap langkah; gambar berikutnya berbentuk segi-${ansS}.` });
+  } else if (t === 3) {
+    const c = (f) => `<circle cx="35" cy="35" r="18" ${f ? 'fill="currentColor"' : ''}/>`;
+    const sq = (f) => `<rect x="17" y="17" width="36" height="36" ${f ? 'fill="currentColor"' : ''}/>`;
+    const tri = (f) => `<polygon points="35,15 55,52 15,52" ${f ? 'fill="currentColor"' : ''}/>`;
+    const shape = pick([c, sq, tri]);
+    const start = pick([true, false]);
+    const n = ri(3, 4);
+    const frames = Array.from({ length: n }, (_, i) => shape(i % 2 === 0 ? start : !start));
+    const ansFilled = n % 2 === 0 ? start : !start;
+    const others = [c, sq, tri].filter((f) => f !== shape);
+    const opts = shuffle([shape(ansFilled), shape(!ansFilled), others[0](ansFilled), others[1](!ansFilled), others[1](ansFilled)]);
+    pushU('figural', { q: 'Bangun berubah isi/kosong secara bergantian. Gambar manakah yang melengkapi deret?', gambar: strip(frames), opsi: optsFig(opts), jawaban: opts.indexOf(shape(ansFilled)), why: 'Isian bangun berselang-seling (berisi, kosong, berisi, ...), sehingga gambar berikutnya mengikuti pola itu dengan bentuk yang sama.' });
+  } else if (t === 4) {
+    const r0 = pick([5, 6, 7]), d = pick([3, 4]);
+    const circ = (r) => `<circle cx="35" cy="35" r="${r}"/>`;
+    const n = ri(3, 4);
+    const frames = Array.from({ length: n }, (_, i) => circ(r0 + i * d));
+    const ans = r0 + n * d;
+    if (ans > 32) return;
+    const cand = [...new Set([ans, ans + d, ans - d, ans - 2 * d, ans + 2 * d, ans - 3 * d, ans + 3])].filter((r) => r >= 3 && r <= 33).slice(0, 5);
+    if (!cand.includes(ans) || cand.length < 5) return;
+    const all = shuffle(cand);
+    pushU('figural', { q: `Jari-jari lingkaran bertambah ${d} satuan tiap langkah. Gambar manakah yang melengkapi deret?`, gambar: strip(frames), opsi: optsFig(all.map(circ)), jawaban: all.indexOf(ans), why: `Lingkaran membesar dengan selisih tetap tiap langkah sehingga gambar berikutnya berjari-jari ${ans}.` });
+  } else {
+    const sides = pick([3, 4, 5, 6]);
+    const other = pick([3, 4, 5, 6, 7, 8].filter((x) => x !== sides));
+    const rots = shuffle([0, 15, 30, 45, 60, 75, 90, 105]);
+    const items = [0, 1, 2, 3].map((i) => poly(sides, rots[i]));
+    const odd = poly(other, rots[4]);
+    const all = shuffle([...items, odd]);
+    if (new Set(all).size < 5) return;
+    pushU('figural', { q: 'Empat gambar memuat bangun yang sama (hanya diputar). Gambar manakah yang berbeda dari yang lain?', gambar: '', opsi: optsFig(all), jawaban: all.indexOf(odd), why: `Empat gambar adalah segi-${sides} yang diputar, sedangkan satu gambar berbentuk segi-${other}.` });
   }
 }
-for (let g = 0; out.figural.length < 24 && g < 5000; g++) figural();
+for (let g = 0; out.figural.length < 45 && g < 5000; g++) figural();
 
 // ---------- TULIS ----------
 const q = (s) => JSON.stringify(s);
@@ -142,6 +173,6 @@ writeFileSync('src/data/tiu/gen-deret.ts', head('deret', 'Deret Angka', 'tiu-der
 writeFileSync('src/data/tiu/gen-berhitung.ts', head('hitung', 'Berhitung', 'tiu-hit', out.hitung));
 writeFileSync('src/data/tiu/gen-cerita.ts', head('cerita', 'Soal Cerita', 'tiu-cer', out.cerita));
 writeFileSync('src/data/tiu/gen-banding.ts', head('banding', 'Perbandingan Kuantitatif', 'tiu-ban', out.banding));
-const fig = out.figural.map((f, i) => `  { id: ${q(`tiu-fig-${String(i + 1).padStart(3, '0')}`)}, kategori: 'TIU', subtes: 'Figural', pertanyaan: ${q(f.q)}, gambar: ${q(f.gambar)}, opsi: ${JSON.stringify(f.opsi)}, jawaban: ${f.jawaban}, pembahasan: ${q(f.why)} },`).join('\n');
+const fig = out.figural.map((f, i) => `  { id: ${q(`tiu-fig-${String(i + 1).padStart(3, '0')}`)}, kategori: 'TIU', subtes: 'Figural', pertanyaan: ${q(f.q)}, gambar: ${f.gambar ? q(f.gambar) : 'undefined'}, opsi: ${JSON.stringify(f.opsi)}, jawaban: ${f.jawaban}, pembahasan: ${q(f.why)} },`).join('\n');
 writeFileSync('src/data/tiu/gen-figural.ts', `// DIHASILKAN oleh scripts/gen-numerik.mjs — jangan edit tangan.\nimport type { Soal } from '../types';\n\nconst data: Soal[] = [\n${fig}\n];\nexport default data;\n`);
 console.log(Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length])));
