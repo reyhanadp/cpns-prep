@@ -1,0 +1,27 @@
+import { buatPG } from '../types';
+
+export default buatPG('TWK', 'Pilar Negara', 'twk-uud', [
+  ['Lembaga negara yang berwenang mengubah dan menetapkan UUD adalah...', ['DPR', 'MPR', 'Presiden', 'Mahkamah Konstitusi', 'DPD'], 1, 'Pasal 3 ayat (1) UUD 1945: MPR berwenang mengubah dan menetapkan Undang-Undang Dasar.'],
+  ['Jumlah amandemen UUD 1945 yang telah dilakukan adalah...', ['2 kali', '3 kali', '4 kali', '5 kali', '6 kali'], 2, 'UUD 1945 diamandemen empat kali (1999–2002).'],
+  ['Menurut UUD 1945, Indonesia adalah negara...', ['Kekuasaan', 'Hukum', 'Federal', 'Agama', 'Militer'], 1, 'Pasal 1 ayat (3): Negara Indonesia adalah negara hukum.'],
+  ['Bentuk negara Indonesia menurut Pasal 1 ayat (1) UUD 1945 adalah...', ['Serikat berbentuk republik', 'Kesatuan berbentuk republik', 'Kesatuan berbentuk kerajaan', 'Federasi', 'Persemakmuran'], 1, 'Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik.'],
+  ['Lembaga yang berwenang menguji undang-undang terhadap UUD adalah...', ['Mahkamah Agung', 'Mahkamah Konstitusi', 'Komisi Yudisial', 'DPR', 'Kejaksaan Agung'], 1, 'Pengujian UU terhadap UUD adalah kewenangan Mahkamah Konstitusi.'],
+  ['Lembaga yang berwenang menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang adalah...', ['Mahkamah Konstitusi', 'Mahkamah Agung', 'DPD', 'BPK', 'Presiden'], 1, 'Mahkamah Agung menguji peraturan di bawah UU terhadap UU.'],
+  ['Masa jabatan Presiden dan Wakil Presiden menurut UUD 1945 adalah...', ['3 tahun', '4 tahun', '5 tahun', '6 tahun', '7 tahun'], 2, 'Masa jabatan 5 tahun dan dapat dipilih kembali hanya untuk satu kali masa jabatan.'],
+  ['Lembaga negara yang memeriksa pengelolaan dan tanggung jawab keuangan negara adalah...', ['BPK', 'BPKP', 'KPK', 'BI', 'Kementerian Keuangan'], 0, 'Pasal 23E UUD 1945: pemeriksaan dilakukan oleh Badan Pemeriksa Keuangan (BPK).'],
+  ['Anggota DPD dipilih dari setiap provinsi sebanyak...', ['2 orang', '3 orang', '4 orang', '5 orang', '10 orang'], 2, 'Setiap provinsi diwakili 4 orang anggota DPD.'],
+  ['Hak asasi manusia diatur dalam UUD 1945 pada...', ['Bab X A (Pasal 28A–28J)', 'Bab I', 'Bab III', 'Bab XIV', 'Bab XVI'], 0, 'HAM diatur dalam Bab XA, Pasal 28A sampai 28J.'],
+  ['Hierarki peraturan perundang-undangan tertinggi menurut UU No. 12 Tahun 2011 adalah...', ['UUD 1945', 'TAP MPR', 'UU/Perppu', 'Peraturan Pemerintah', 'Perpres'], 0, 'Urutan: UUD 1945, TAP MPR, UU/Perppu, PP, Perpres, Perda Provinsi, Perda Kabupaten/Kota.'],
+  ['Pasal UUD 1945 yang mengatur bahwa bumi, air, dan kekayaan alam dikuasai negara untuk kemakmuran rakyat adalah...', ['Pasal 27', 'Pasal 29', 'Pasal 33 ayat (3)', 'Pasal 34', 'Pasal 31'], 2, 'Pasal 33 ayat (3) UUD 1945.'],
+  ['Pasal 30 UUD 1945 mengatur tentang...', ['Pendidikan', 'Pertahanan dan keamanan negara', 'Agama', 'Perekonomian', 'Bendera dan lagu'], 1, 'Pasal 30: hak dan kewajiban warga negara dalam usaha pertahanan dan keamanan negara.'],
+  ['Wilayah NKRI terdiri atas wilayah darat, laut, dan udara. Konsep negara kepulauan dideklarasikan melalui...', ['Perjanjian Linggarjati', 'Deklarasi Djuanda 1957', 'Konferensi Meja Bundar', 'Perjanjian Renville', 'Sumpah Pemuda'], 1, 'Deklarasi Djuanda 13 Desember 1957 menyatakan laut antarpulau sebagai bagian wilayah Indonesia.'],
+  ['Zona Ekonomi Eksklusif (ZEE) Indonesia selebar... mil laut dari garis pangkal.', ['12', '24', '100', '200', '350'], 3, 'ZEE selebar 200 mil laut diukur dari garis pangkal (UNCLOS 1982).'],
+  ['Lebar laut teritorial Indonesia diukur dari garis pangkal adalah...', ['3 mil laut', '12 mil laut', '24 mil laut', '200 mil laut', '350 mil laut'], 1, 'Laut teritorial 12 mil laut.'],
+  ['Prinsip pembagian kekuasaan negara menjadi eksekutif, legislatif, dan yudikatif dikemukakan oleh...', ['John Locke', 'Montesquieu', 'Jean Bodin', 'Plato', 'Aristoteles'], 1, 'Trias politika versi pemisahan tiga kekuasaan dikemukakan Montesquieu.'],
+  ['Otonomi daerah di Indonesia diatur dalam UUD 1945 pada...', ['Pasal 18', 'Pasal 20', 'Pasal 24', 'Pasal 27', 'Pasal 33'], 0, 'Pasal 18 UUD 1945 mengatur pemerintahan daerah.'],
+  ['Kewenangan pemerintah pusat yang TIDAK diserahkan ke daerah (urusan absolut) meliputi...', ['Pendidikan dasar', 'Politik luar negeri, pertahanan, keamanan, yustisi, moneter, agama', 'Kesehatan', 'Pariwisata', 'Pertanian'], 1, 'Enam urusan absolut pusat: politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, agama.'],
+  ['Pemilihan umum di Indonesia dilaksanakan berdasarkan asas LUBER JURDIL. Huruf "L" pertama berarti...', ['Langsung', 'Lokal', 'Legal', 'Lugas', 'Lengkap'], 0, 'LUBER: Langsung, Umum, Bebas, Rahasia. JURDIL: Jujur dan Adil.'],
+  ['Hak untuk mendapat pendidikan diatur pada Pasal... UUD 1945.', ['27', '28', '31', '33', '34'], 2, 'Pasal 31 UUD 1945: setiap warga negara berhak mendapat pendidikan.'],
+  ['Dasar hukum kewajiban membela negara bagi setiap warga negara adalah Pasal...', ['27 ayat (3)', '28 ayat (1)', '29 ayat (2)', '33 ayat (1)', '34 ayat (3)'], 0, 'Pasal 27 ayat (3): setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.'],
+  ['Pernyataan "Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan" terdapat dalam Pasal...', ['26', '27 ayat (1)', '28D', '29', '30'], 1, 'Pasal 27 ayat (1) UUD 1945.'],
+]);

@@ -1,0 +1,28 @@
+import { buatPG } from '../types';
+
+export default buatPG('TWK', 'Bahasa Indonesia', 'twk-bhs', [
+  ['Kalimat efektif di bawah ini adalah...', ['Para hadirin dipersilakan duduk', 'Para hadirin-hadirin dipersilakan duduk', 'Hadirin sekalian-sekalian dipersilakan duduk', 'Para-para hadirin dipersilakan duduk', 'Hadirin-hadirin dipersilakan duduk'], 0, 'Kata "para" sudah menyatakan jamak, tidak perlu pengulangan.'],
+  ['Penulisan kata baku yang benar adalah...', ['Apotik', 'Apotek', 'Apotiek', 'Apoteg', 'Apothek'], 1, 'Kata baku: apotek.'],
+  ['Penulisan kata baku yang benar adalah...', ['Analisa', 'Analisis', 'Analisys', 'Analisse', 'Anilisis'], 1, 'Baku: analisis.'],
+  ['Kata berimbuhan yang benar adalah...', ['Mempengaruhi', 'Memengaruhi', 'Menpengaruhi', 'Memperngaruhi', 'Mengpengaruhi'], 1, 'Prefiks meng- + pengaruh: huruf p luluh menjadi memengaruhi.'],
+  ['Kata berimbuhan yang benar adalah...', ['Merubah', 'Mengubah', 'Mengrubah', 'Memrubah', 'Merobah'], 1, 'Dasar "ubah" → mengubah (bukan merubah).'],
+  ['Kalimat yang menggunakan tanda baca benar adalah...', ['Ibu membeli apel, jeruk, dan anggur.', 'Ibu membeli apel jeruk, dan, anggur.', 'Ibu, membeli apel jeruk dan anggur.', 'Ibu membeli, apel jeruk, dan anggur', 'Ibu membeli apel; jeruk, dan anggur.'], 0, 'Koma memisahkan unsur rincian; sebelum "dan" juga ditulis koma pada pola ini.'],
+  ['Penulisan huruf kapital yang benar adalah...', ['Dia berkunjung ke Gunung Bromo.', 'Dia berkunjung ke gunung Bromo.', 'Dia berkunjung ke Gunung bromo.', 'dia berkunjung ke gunung bromo.', 'Dia Berkunjung ke Gunung Bromo.'], 0, 'Nama geografi diawali kapital, termasuk unsur "Gunung" bila bagian nama.'],
+  ['Kata depan "di" ditulis serangkai pada kalimat...', ['Dia tinggal di Jakarta.', 'Buku itu terletak di meja.', 'Dia diberi hadiah oleh ibu.', 'Pergi ke pasar di pagi hari.', 'Anak itu bermain di halaman.'], 2, '"Diberi" adalah kata kerja pasif (awalan di-), ditulis serangkai.'],
+  ['Sinonim kata "efisien" adalah...', ['Hemat tenaga dan waktu', 'Boros', 'Mahal', 'Lambat', 'Sulit'], 0, 'Efisien = tepat guna, berdaya guna tanpa pemborosan.'],
+  ['Antonim kata "kontras" adalah...', ['Berbeda', 'Selaras', 'Berlawanan', 'Menyolok', 'Bertentangan'], 1, 'Kontras = bertentangan; antonim = selaras/sama.'],
+  ['Ejaan yang benar untuk menulis hari/tanggal adalah...', ['Senin, 3 Maret 2025', 'senin, 3 maret 2025', 'Senin 3 maret 2025', 'Senin, 3 maret, 2025', 'Senin; 3 Maret 2025'], 0, 'Nama hari dan bulan diawali kapital.'],
+  ['Kalimat tidak efektif karena pemborosan kata adalah...', ['Para siswa-siswa mengikuti upacara.', 'Siswa mengikuti upacara.', 'Para siswa mengikuti upacara.', 'Upacara diikuti siswa.', 'Siswa mengikuti upacara bendera.'], 0, '"Para" + reduplikasi "siswa-siswa" = pleonasme.'],
+  ['Makna kata "implementasi" adalah...', ['Pelaksanaan', 'Perencanaan', 'Perbaikan', 'Pengawasan', 'Pembahasan'], 0, 'Implementasi = pelaksanaan/penerapan.'],
+  ['Makna kata "akuntabilitas" adalah...', ['Pertanggungjawaban', 'Kecepatan', 'Kerahasiaan', 'Keindahan', 'Ketelitian'], 0, 'Akuntabilitas = kewajiban mempertanggungjawabkan.'],
+  ['Kalimat majemuk setara terdapat pada...', ['Dia belajar dan adiknya bermain.', 'Dia belajar karena akan ujian.', 'Jika hujan, dia tidak pergi.', 'Dia pergi setelah makan.', 'Meskipun lelah, dia terus bekerja.'], 0, 'Dua klausa setara dihubungkan "dan".'],
+  ['Kalimat yang memiliki subjek jelas adalah...', ['Di kantor itu bekerja banyak pegawai.', 'Kepada para peserta diharap tenang.', 'Bagi siswa wajib membawa buku.', 'Dalam rapat itu membahas anggaran.', 'Untuk menghemat listrik, dimatikan lampu.'], 0, 'Subjek: "banyak pegawai" (inversi). Pilihan lain tidak bersubjek karena didahului preposisi.'],
+  ['Kata serapan yang benar dari "technique" adalah...', ['Tehnik', 'Teknik', 'Tekhnik', 'Tecknik', 'Tekniek'], 1, 'Baku: teknik.'],
+  ['Bentuk baku yang benar adalah...', ['Resiko', 'Risiko', 'Resico', 'Rizico', 'Resikoh'], 1, 'Baku: risiko.'],
+  ['Penulisan singkatan resmi yang benar adalah...', ['dll.', 'dll', 'd.l.l', 'D.L.L.', 'dl.'], 0, 'Singkatan "dan lain-lain": dll. (dengan satu titik).'],
+  ['Pasangan konjungsi korelatif yang benar adalah...', ['Baik ... maupun ...', 'Tidak hanya ... tetapi juga ...', 'Entah ... atau ...', 'Semua benar', 'Bukan ... melainkan ...'], 3, 'Semua pasangan tersebut adalah konjungsi korelatif yang benar.'],
+  ['Kalimat yang menggunakan kata depan "oleh" secara tepat adalah...', ['Surat itu dikirim oleh Rani.', 'Dia marah oleh adiknya.', 'Aku tertawa oleh lucunya.', 'Ia berbicara oleh dirinya.', 'Ibu memasak oleh dapur.'], 0, '"Oleh" menandai pelaku pada kalimat pasif.'],
+  ['Makna idiom "kambing hitam" adalah...', ['Orang yang dipersalahkan atas kesalahan orang lain', 'Hewan peliharaan', 'Orang yang pelit', 'Orang yang tinggi hati', 'Orang yang pendiam'], 0, 'Kambing hitam = pihak yang dipersalahkan.'],
+  ['Makna idiom "bertekuk lutut" adalah...', ['Menyerah', 'Berdoa', 'Jatuh sakit', 'Berlari', 'Menang'], 0, 'Bertekuk lutut = menyerah kalah.'],
+  ['Paragraf deduktif memiliki ciri...', ['Kalimat utama berada di awal paragraf', 'Kalimat utama di akhir paragraf', 'Tanpa kalimat utama', 'Kalimat utama di awal dan akhir', 'Hanya kalimat penjelas'], 0, 'Deduktif: umum ke khusus, ide pokok di awal.'],
+]);
