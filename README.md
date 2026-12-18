@@ -21,3 +21,6 @@ Soal numerik/figural TIU dihasilkan oleh `node scripts/gen-numerik.mjs` (output 
 
 ## Deploy ke Vercel
 Push ke GitHub, import repo di Vercel. Preset Vite, build `npm run build`, output `dist`. `vercel.json` sudah ada.
+
+## Data formasi
+Halaman **Formasi** memakai snapshot data publik SSCASN BKN di `public/formasi.json`. Perbarui dengan `node scripts/fetch-formasi.mjs` (mengunduh dari API publik lalu memadatkan). Selalu cek ulang persyaratan di sscasn.bkn.go.id.

@@ -1,0 +1,123 @@
+import { useEffect, useMemo, useState } from 'react';
+import { FILTER_AWAL, JENJANG, cari, prodiCocok, rupiah, type Dataset, type Filter } from '../lib/formasi';
+import { useStored } from '../lib/storage';
+
+const HALAMAN = 30;
+
+export function Formasi() {
+  const [d, setD] = useState<Dataset | null>(null);
+  const [err, setErr] = useState('');
+  const [f, setF] = useStored<Filter>('cpns-formasi-filter', FILTER_AWAL);
+  const [tampil, setTampil] = useState(HALAMAN);
+  const [buka, setBuka] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch('/formasi.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then(setD)
+      .catch((e) => setErr(String(e.message ?? e)));
+  }, []);
+
+  const hasil = useMemo(() => (d ? cari(d, f) : []), [d, f]);
+  const prodiOk = useMemo(() => (d ? prodiCocok(d, f.jenjang, f.jurusan) : null), [d, f.jenjang, f.jurusan]);
+  const totalKebutuhan = useMemo(() => hasil.reduce((a, h) => a + h.jumlah, 0), [hasil]);
+  const set = (p: Partial<Filter>) => { setF({ ...f, ...p }); setTampil(HALAMAN); setBuka(null); };
+
+  if (err) return <section className="card">Gagal memuat data formasi: {err}</section>;
+  if (!d) return <section className="card muted">Memuat data formasi…</section>;
+
+  return (
+    <div className="stack">
+      <section className="card stack">
+        <h2>Cari formasi CPNS/PPPK</h2>
+        <p className="muted small">
+          Data dari SSCASN BKN (diambil {d.diambil}): {d.rows.length.toLocaleString('id-ID')} formasi. Filter dihitung di browser Anda; umur dan jurusan tidak dikirim ke mana pun.
+          Selalu cek ulang persyaratan resmi di <a className="link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noreferrer">sscasn.bkn.go.id</a>.
+        </p>
+        <div className="form-grid">
+          <label>Umur Anda (tahun)
+            <input type="number" min={15} max={70} value={f.umur} onChange={(e) => set({ umur: e.target.value })} placeholder="mis. 27" />
+          </label>
+          <label>Jenjang pendidikan
+            <select value={f.jenjang} onChange={(e) => set({ jenjang: e.target.value })}>
+              {JENJANG.map((j) => <option key={j.v} value={j.v}>{j.label}</option>)}
+            </select>
+          </label>
+          <label>Jurusan / bidang
+            <input value={f.jurusan} onChange={(e) => set({ jurusan: e.target.value })} placeholder="mis. informatika, hukum, akuntansi" />
+          </label>
+          <label>Nama jabatan
+            <input value={f.jabatan} onChange={(e) => set({ jabatan: e.target.value })} placeholder="mis. analis, auditor" />
+          </label>
+          <label>Lokasi (kata kunci)
+            <input value={f.lokasi} onChange={(e) => set({ lokasi: e.target.value })} placeholder="mis. Yogyakarta, Kalimantan" />
+          </label>
+          <label>Instansi
+            <select value={f.instansi} onChange={(e) => set({ instansi: e.target.value })}>
+              <option value="">Semua instansi</option>
+              {[...d.instansi].sort().map((i) => <option key={i} value={i}>{i}</option>)}
+            </select>
+          </label>
+          <label>Jenis pengadaan
+            <select value={f.pengadaan} onChange={(e) => set({ pengadaan: e.target.value })}>
+              <option value="">CPNS & PPPK</option><option value="CPNS">CPNS</option><option value="PPPK">PPPK</option>
+            </select>
+          </label>
+          <label>Jenis formasi
+            <select value={f.jenis} onChange={(e) => set({ jenis: e.target.value })}>
+              <option value="">Semua</option>
+              {d.jenis.map((j) => <option key={j} value={j}>{j}</option>)}
+            </select>
+          </label>
+          <label>Urutkan
+            <select value={f.urut} onChange={(e) => set({ urut: e.target.value as Filter['urut'] })}>
+              <option value="kebutuhan">Kebutuhan terbanyak</option><option value="gaji">Penghasilan tertinggi</option><option value="instansi">Instansi (A–Z)</option>
+            </select>
+          </label>
+        </div>
+        <div className="row between">
+          <b>{hasil.length.toLocaleString('id-ID')} formasi · {totalKebutuhan.toLocaleString('id-ID')} kebutuhan</b>
+          <button className="btn" onClick={() => { setF(FILTER_AWAL); setTampil(HALAMAN); }}>Reset filter</button>
+        </div>
+      </section>
+
+      {hasil.slice(0, tampil).map((h) => {
+        const r = d.rows[h.idx];
+        const [, pg, jf, ins, jab, lok, jumlah, umin, umax, gmin, gmax, ps] = r;
+        const terbuka = buka === h.idx;
+        const lokasi = d.lokasi[lok].split(' | ');
+        return (
+          <article key={h.idx} className="card formasi">
+            <header className="row between">
+              <h3>{d.jabatan[jab]}</h3>
+              <span className="badge TKP">{jumlah} kebutuhan</span>
+            </header>
+            <p className="muted small">{d.instansi[ins]} · {lokasi.slice(1).join(' › ') || lokasi[0]}</p>
+            <div className="row small">
+              <span className="chip-s">{d.pengadaan[pg]}</span>
+              <span className="chip-s">{d.jenis[jf]}</span>
+              <span className="chip-s">Usia {umin}–{umax} th</span>
+              <span className="chip-s">{gmin || gmax ? `${rupiah(gmin)} – ${rupiah(gmax)}` : 'Penghasilan: -'}</span>
+            </div>
+            <button className="btn small" style={{ alignSelf: 'flex-start' }} onClick={() => setBuka(terbuka ? null : h.idx)}>
+              {terbuka ? 'Tutup' : `Lihat pendidikan yang diterima (${ps.length})`}
+            </button>
+            {terbuka && (
+              <div className="stack">
+                {ps.length === 0 && <p className="muted small">Daftar prodi tidak dicantumkan. Lihat detail di SSCASN.</p>}
+                <ul className="prodi">
+                  {ps.map((p) => (
+                    <li key={p} className={prodiOk?.has(p) ? 'cocok' : ''}>{d.prodi[p]}</li>
+                  ))}
+                </ul>
+                <p className="muted small">Lokasi lengkap: {d.lokasi[lok]}</p>
+              </div>
+            )}
+          </article>
+        );
+      })}
+      {tampil < hasil.length && <button className="btn" onClick={() => setTampil(tampil + HALAMAN)}>Tampilkan lebih banyak ({hasil.length - tampil} lagi)</button>}
+      {hasil.length === 0 && <section className="card muted">Tidak ada formasi yang cocok. Coba longgarkan filter (mis. kosongkan jurusan atau ganti jenis formasi).</section>}
+    </div>
+  );
+}
