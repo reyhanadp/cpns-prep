@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { tulis, hapusKey } from './sync';
 
 export type Stat = {
   xp: number;
@@ -85,7 +86,7 @@ function simpan(next: Stat, lvLama: number) {
   const lvBaru = levelDari(next.xp);
   if (lvBaru > lvLama) kirim(`Naik ke level ${lvBaru}!`, '🚀');
   state = next;
-  localStorage.setItem(KEY, JSON.stringify(state));
+  tulis(KEY, JSON.stringify(state));
   subs.forEach((f) => f());
 }
 
@@ -120,4 +121,5 @@ export function catatHarian(): boolean {
   simpan({ ...state, xp: state.xp + 50, harianSelesai: state.harianSelesai + 1, harianSelesaiTanggal: h }, levelDari(state.xp));
   return true;
 }
-export const resetGame = () => { state = awal(); localStorage.removeItem(KEY); subs.forEach((f) => f()); };
+export const resetGame = () => { state = awal(); hapusKey(KEY); subs.forEach((f) => f()); };
+export const muatUlangGame = () => { state = muat(); subs.forEach((f) => f()); };

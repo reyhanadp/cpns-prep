@@ -10,6 +10,8 @@ import { Hafalan } from './pages/Hafalan';
 import { StatusBar, Toasts } from './components/StatusBar';
 import { ThemeToggle } from './components/ThemeToggle';
 import { BelajarTabs, TAB_BELAJAR } from './components/BelajarTabs';
+import { Login } from './components/Login';
+import { useAuth } from './lib/auth';
 import type { Kategori } from './data/types';
 
 function useHash() {
@@ -32,6 +34,13 @@ const NAV = [
 ] as const;
 
 export function App() {
+  const auth = useAuth();
+  if (auth.fase === 'memuat') return <main className="container"><p className="muted">Memuat…</p></main>;
+  if (auth.fase === 'keluar') return <Login />;
+  return <Isi email={auth.email} peringatan={auth.peringatan} keluar={auth.keluar} />;
+}
+
+function Isi({ email, peringatan, keluar }: { email: string; peringatan: string; keluar: () => void }) {
   const hash = useHash();
   const [path, query = ''] = hash.slice(1).split('?');
   const qs = new URLSearchParams(query);
@@ -48,9 +57,10 @@ export function App() {
             <a key={key} href={`#${to}`} className={aktif(key) ? 'active' : ''} aria-current={aktif(key) ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
-        <div className="right"><StatusBar /><ThemeToggle /></div>
+        <div className="right"><StatusBar /><ThemeToggle /><button className="iconbtn" onClick={keluar} aria-label={`Keluar (${email})`} title={`Keluar (${email})`}>🚪</button></div>
       </header>
       <main className="container stack">
+        {peringatan && <div className="card" role="alert" style={{ color: 'var(--warn)' }}>{peringatan}</div>}
         {inBelajar && <BelajarTabs path={path} />}
         {path === '/latihan' ? <Latihan key={(k ?? 'x') + qs.get('cepat')} kategoriAwal={k ?? undefined} langsung={qs.get('cepat') === '1'} />
           : path === '/hafalan' ? <Hafalan />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { tulis } from './sync';
 
 export function useStored<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
@@ -10,7 +11,7 @@ export function useStored<T>(key: string, initial: T) {
     }
   });
   useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(value));
+    tulis(key, JSON.stringify(value));
   }, [key, value]);
   return [value, setValue] as const;
 }
