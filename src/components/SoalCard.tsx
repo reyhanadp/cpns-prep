@@ -68,6 +68,7 @@ export function SoalCard({ soal, nomor, dipilih, onPilih, reveal, ragu, onRagu }
                   : `✗ Salah · Kunci: ${HURUF[benarIdx]}`}
           </b>
           <p>{soal.pembahasan}</p>
+          {soal.kategori === 'TWK' && <a className="link small" href="#/hafalan">📇 Soal hafalan? Latih dengan kartu hafalan</a>}
         </div>
       )}
     </article>

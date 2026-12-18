@@ -68,3 +68,11 @@ describe('scoring', () => {
     expect(hitungSkor(list, {}).lulus).toBe(false);
   });
 });
+
+import { KARTU } from './hafalan';
+describe('kartu hafalan', () => {
+  it('id unik dan isi lengkap', () => {
+    expect(new Set(KARTU.map((k) => k.id)).size).toBe(KARTU.length);
+    for (const k of KARTU) { expect(k.depan.length, k.id).toBeGreaterThan(3); expect(k.belakang.length, k.id).toBeGreaterThan(3); }
+  });
+});
