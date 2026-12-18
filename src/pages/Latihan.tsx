@@ -4,6 +4,7 @@ import type { Kategori, Soal } from '../data/types';
 import { SoalCard } from '../components/SoalCard';
 import { nilaiMaksSoal, nilaiSoal } from '../lib/scoring';
 import { shuffle } from '../lib/shuffle';
+import { catatJawaban, catatSesiSempurna } from '../lib/game';
 import { PROGRES_KEY, progresKosong, useStored, type Progres } from '../lib/storage';
 
 const JUMLAH = [10, 20, 30, 50, 0]; // 0 = semua
@@ -18,6 +19,8 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
   const [sesi, setSesi] = useState<Soal[] | null>(null);
   const [idx, setIdx] = useState(0);
   const [jawab, setJawab] = useState<Record<string, number>>({});
+  const [combo, setCombo] = useState(0);
+  const [xpTerakhir, setXpTerakhir] = useState<number | null>(null);
 
   const daftarSub = useMemo(() => (kat === 'SEMUA' ? [] : daftarSubtes(kat)), [kat]);
   const kandidat = useMemo(
@@ -34,12 +37,17 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
     setSesi(list);
     setIdx(0);
     setJawab({});
+    setCombo(0);
+    setXpTerakhir(null);
   };
 
   const pilih = (s: Soal, i: number) => {
     if (jawab[s.id] !== undefined) return;
     setJawab((j) => ({ ...j, [s.id]: i }));
     const bagus = s.kategori === 'TKP' ? s.skor![i] === 5 : i === s.jawaban;
+    const c = bagus ? combo + 1 : 0;
+    setCombo(c);
+    setXpTerakhir(catatJawaban(bagus, c));
     setProgres((p) => {
       const benar = { ...p.benar };
       const salah = { ...p.salah };
@@ -109,6 +117,8 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
     <div className="stack">
       <div className="row between">
         <span className="muted">Soal {idx + 1} / {sesi.length} · terjawab {dijawab} · skor {skor}/{maks}</span>
+        {combo >= 2 && <span className="combo">🔥 x{combo}</span>}
+        {xpTerakhir !== null && <span className="xp-pop" key={dijawab}>+{xpTerakhir} XP</span>}
         <button className="btn" onClick={() => setSesi(null)}>Akhiri sesi</button>
       </div>
       <div className="bar"><div style={{ width: `${(dijawab / sesi.length) * 100}%` }} /></div>
@@ -118,7 +128,7 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
         {idx < sesi.length - 1 ? (
           <button className="btn primary" onClick={() => setIdx(idx + 1)}>Berikutnya →</button>
         ) : (
-          <button className="btn primary" disabled={!selesai} onClick={() => setSesi(null)}>Selesai ({skor}/{maks})</button>
+          <button className="btn primary" disabled={!selesai} onClick={() => { if (sesi.length >= 10 && sesi.every((s) => nilaiSoal(s, jawab[s.id]) === nilaiMaksSoal(s))) catatSesiSempurna(); setSesi(null); }}>Selesai ({skor}/{maks})</button>
         )}
       </div>
     </div>

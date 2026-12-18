@@ -4,6 +4,7 @@ import type { Soal } from '../data/types';
 import { SoalCard } from '../components/SoalCard';
 import { DURASI_SIMULASI_MENIT, JUMLAH_SIMULASI, NILAI_MAKS, PASSING_GRADE, hitungSkor } from '../lib/scoring';
 import { shuffle } from '../lib/shuffle';
+import { catatSimulasi } from '../lib/game';
 import { RIWAYAT_KEY, useStored, type Riwayat } from '../lib/storage';
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -53,6 +54,7 @@ function Sesi({ paket, onUlang }: { paket: Soal[]; onUlang: () => void }) {
   useEffect(() => {
     if (hasil && !tersimpan.current) {
       tersimpan.current = true;
+      catatSimulasi(hasil.lulus);
       setRiwayat((r) => [{ tanggal: Date.now(), skor: hasil.skor, total: hasil.total, lulus: hasil.lulus }, ...r].slice(0, 50));
     }
   }, [hasil, setRiwayat]);
