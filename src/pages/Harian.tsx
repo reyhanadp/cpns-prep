@@ -5,6 +5,7 @@ import { SoalCard } from '../components/SoalCard';
 import { catatHarian, catatJawaban, hariIni, useGame } from '../lib/game';
 import { nilaiMaksSoal, nilaiSoal } from '../lib/scoring';
 import { seededShuffle } from '../lib/shuffle';
+import { useShortcuts } from '../lib/useShortcuts';
 
 const KOMPOSISI = { TWK: 3, TIU: 3, TKP: 4 } as const;
 
@@ -29,6 +30,12 @@ export function Harian() {
     setCombo(c);
     catatJawaban(bagus, c);
   };
+
+  useShortcuts({
+    pilih: (i) => { if (!selesai) pilih(soalList[idx], i); },
+    next: () => setIdx((x) => Math.min(soalList.length - 1, x + 1)),
+    prev: () => setIdx((x) => Math.max(0, x - 1)),
+  });
 
   if (selesai) {
     const skor = soalList.reduce((a, s) => a + nilaiSoal(s, jawab[s.id]), 0);

@@ -5,6 +5,7 @@ import { SoalCard } from '../components/SoalCard';
 import { catatJawaban, catatSurvival, useGame } from '../lib/game';
 import { nilaiSoal } from '../lib/scoring';
 import { shuffle } from '../lib/shuffle';
+import { useShortcuts } from '../lib/useShortcuts';
 
 const NYAWA = 3;
 const DETIK = 30;
@@ -58,6 +59,11 @@ export function Survival() {
     }
     setIdx(idx + 1); setDipilih(undefined); setSisa(DETIK); setHasilBenar(null); setFase('main');
   };
+
+  useShortcuts({
+    pilih: (i) => { if (fase === 'main') jawabSoal(i); },
+    next: () => { if (fase === 'reveal') lanjut(); },
+  });
 
   if (fase === 'siap') {
     return (

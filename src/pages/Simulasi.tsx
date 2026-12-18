@@ -5,6 +5,7 @@ import { SoalCard } from '../components/SoalCard';
 import { DURASI_SIMULASI_MENIT, JUMLAH_SIMULASI, NILAI_MAKS, PASSING_GRADE, hitungSkor } from '../lib/scoring';
 import { shuffle } from '../lib/shuffle';
 import { catatSimulasi } from '../lib/game';
+import { useShortcuts } from '../lib/useShortcuts';
 import { RIWAYAT_KEY, useStored, type Riwayat } from '../lib/storage';
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -49,6 +50,12 @@ function Sesi({ paket, onUlang }: { paket: Soal[]; onUlang: () => void }) {
   useEffect(() => {
     if (sisa <= 0 && !selesai) setSelesai(true);
   }, [sisa, selesai]);
+
+  useShortcuts({
+    pilih: (i) => { if (!selesai) setJawab((j) => ({ ...j, [paket[idx].id]: i })); },
+    next: () => setIdx((x) => Math.min(paket.length - 1, x + 1)),
+    prev: () => setIdx((x) => Math.max(0, x - 1)),
+  });
 
   const hasil = useMemo(() => (selesai ? hitungSkor(paket, jawab) : null), [selesai, paket, jawab]);
   useEffect(() => {

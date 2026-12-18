@@ -1,15 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { KATEGORI, daftarSubtes, semuaSoal } from '../data';
 import type { Kategori, Soal } from '../data/types';
 import { SoalCard } from '../components/SoalCard';
 import { nilaiMaksSoal, nilaiSoal } from '../lib/scoring';
 import { shuffle } from '../lib/shuffle';
 import { catatJawaban, catatSesiSempurna } from '../lib/game';
+import { useShortcuts } from '../lib/useShortcuts';
 import { PROGRES_KEY, progresKosong, useStored, type Progres } from '../lib/storage';
 
 const JUMLAH = [10, 20, 30, 50, 0]; // 0 = semua
 
-export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
+export function Latihan({ kategoriAwal, langsung }: { kategoriAwal?: Kategori; langsung?: boolean }) {
   const [progres, setProgres] = useStored<Progres>(PROGRES_KEY, progresKosong());
   const [kat, setKat] = useState<Kategori | 'SEMUA'>(kategoriAwal ?? 'SEMUA');
   const [subtes, setSubtes] = useState<string>('SEMUA');
@@ -31,15 +32,17 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
     [kat, subtes, hanyaSalah, progres.salah],
   );
 
-  const mulai = () => {
+  const mulai = (n = jumlah) => {
     let list = acak ? shuffle(kandidat) : kandidat;
-    if (jumlah > 0) list = list.slice(0, jumlah);
+    if (n > 0) list = list.slice(0, n);
     setSesi(list);
     setIdx(0);
     setJawab({});
     setCombo(0);
     setXpTerakhir(null);
   };
+
+  useEffect(() => { if (langsung) mulai(10); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pilih = (s: Soal, i: number) => {
     if (jawab[s.id] !== undefined) return;
@@ -56,11 +59,22 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
     });
   };
 
+  useShortcuts({
+    pilih: (i) => { if (sesi) pilih(sesi[idx], i); },
+    next: () => { if (sesi) setIdx((x) => Math.min(sesi.length - 1, x + 1)); },
+    prev: () => setIdx((x) => Math.max(0, x - 1)),
+  });
+
   if (!sesi) {
     return (
       <div className="stack">
         <section className="card stack">
-          <h2>Latihan per jenis soal</h2>
+          <h2>Latihan cepat</h2>
+          <p className="muted">Tidak mau memilih-milih? Langsung kerjakan 10 soal acak dari semua jenis.</p>
+          <button className="btn primary big" style={{ alignSelf: 'flex-start' }} onClick={() => { setKat('SEMUA'); setSubtes('SEMUA'); setHanyaSalah(false); setSesi(shuffle(semuaSoal).slice(0, 10)); setIdx(0); setJawab({}); setCombo(0); setXpTerakhir(null); }}>▶ Mulai 10 soal acak</button>
+        </section>
+        <section className="card stack">
+          <h2>Atau atur sendiri</h2>
           <label>Jenis
             <div className="chips">
               {(['SEMUA', ...KATEGORI] as const).map((k) => (
@@ -97,7 +111,7 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
           </label>
           <p className="muted small">{kandidat.length} soal tersedia dengan pilihan ini.</p>
           <div className="row">
-            <button className="btn primary" disabled={kandidat.length === 0} onClick={mulai}>Mulai latihan</button>
+            <button className="btn primary" disabled={kandidat.length === 0} onClick={() => mulai()}>Mulai latihan</button>
             {Object.keys(progres.salah).length + Object.keys(progres.benar).length > 0 && (
               <button className="btn" type="button" onClick={() => { if (confirm('Hapus semua progres latihan?')) setProgres(progresKosong()); }}>Reset progres</button>
             )}
@@ -123,6 +137,7 @@ export function Latihan({ kategoriAwal }: { kategoriAwal?: Kategori }) {
       </div>
       <div className="bar"><div style={{ width: `${(dijawab / sesi.length) * 100}%` }} /></div>
       <SoalCard key={soal.id} soal={soal} nomor={idx + 1} dipilih={jawab[soal.id]} onPilih={(i) => pilih(soal, i)} reveal={jawab[soal.id] !== undefined} />
+      <p className="hint">Pintasan: <kbd>A</kbd>–<kbd>E</kbd> atau <kbd>1</kbd>–<kbd>5</kbd> pilih jawaban · <kbd>←</kbd> <kbd>→</kbd> pindah soal</p>
       <div className="row between">
         <button className="btn" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>← Sebelumnya</button>
         {idx < sesi.length - 1 ? (
