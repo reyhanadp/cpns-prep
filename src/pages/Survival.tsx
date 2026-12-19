@@ -87,7 +87,7 @@ export function Survival() {
         <h2>{rekor ? '🏆 Rekor baru!' : 'Game over'}</h2>
         <div className="angka">{skor}</div>
         <p className="muted">soal benar · rekor {Math.max(skor, rekorLama.current)}</p>
-        <div className="row"><button className="btn primary" onClick={mulai}>Main lagi</button><a className="btn" href="#/">Beranda</a></div>
+        <div className="row"><button className="btn primary" onClick={mulai}>Main lagi</button><a className="btn" href="/">Beranda</a></div>
       </section>
     );
   }

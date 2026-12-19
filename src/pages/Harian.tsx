@@ -95,9 +95,9 @@ export function Harian() {
         </div>
         <p className="muted">Soal yang salah akan muncul lagi di sesi berikutnya. Kembali besok untuk soal baru dan jaga streak-mu.</p>
         <div className="row" style={{ justifyContent: 'center' }}>
-          <a className="btn primary" href="#/bareng">👫 Lihat skor bareng</a>
-          <a className="btn" href="#/latihan?cepat=1">Latihan 10 soal lagi</a>
-          <a className="btn" href="#/">Ke beranda</a>
+          <a className="btn primary" href="/bareng">👫 Lihat skor bareng</a>
+          <a className="btn" href="/latihan?cepat=1">Latihan 10 soal lagi</a>
+          <a className="btn" href="/">Ke beranda</a>
         </div>
       </section>
     );

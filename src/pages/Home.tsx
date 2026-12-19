@@ -9,13 +9,13 @@ import { useKemampuan } from '../lib/adaptif';
 import { RingkasBareng } from './Bareng';
 
 const MODE = [
-  ['#/latihan', '📝', 'Latihan soal', 'Pilih jenis soal, langsung lihat pembahasan.'],
-  ['#/hafalan', '📇', 'Kartu hafalan', 'Pasal, tanggal, dan rumus dengan trik mengingat.'],
-  ['#/harian', '🎯', 'Sesi hari ini', '10 soal pas level-mu + ulang yang pernah salah.'],
-  ['#/bareng', '👫', 'Belajar bareng', 'Skor mingguan dan streak berdua.'],
-  ['#/survival', '❤️', 'Mode Survival', '3 nyawa, 30 detik per soal. Seberapa jauh?'],
-  ['#/simulasi', '⏱️', 'Simulasi SKD', '110 soal, 100 menit, seperti ujian asli.'],
-  ['#/formasi', '🔎', 'Cari formasi', 'Filter formasi sesuai umur dan bidang Anda.'],
+  ['/latihan', '📝', 'Latihan soal', 'Pilih jenis soal, langsung lihat pembahasan.'],
+  ['/hafalan', '📇', 'Kartu hafalan', 'Pasal, tanggal, dan rumus dengan trik mengingat.'],
+  ['/harian', '🎯', 'Sesi hari ini', '10 soal pas level-mu + ulang yang pernah salah.'],
+  ['/bareng', '👫', 'Belajar bareng', 'Skor mingguan dan streak berdua.'],
+  ['/survival', '❤️', 'Mode Survival', '3 nyawa, 30 detik per soal. Seberapa jauh?'],
+  ['/simulasi', '⏱️', 'Simulasi SKD', '110 soal, 100 menit, seperti ujian asli.'],
+  ['/formasi', '🔎', 'Cari formasi', 'Filter formasi sesuai umur dan bidang Anda.'],
 ] as const;
 
 export function Home() {
@@ -41,9 +41,9 @@ export function Home() {
             </p>
           </div>
           <div className="row">
-            <a className="btn primary big" href="#/harian">{sudahSesi ? '✓ Sesi hari ini selesai' : '▶ Mulai sesi hari ini'}</a>
-            {sudahSesi && <a className="btn big" href="#/latihan?cepat=1">Latihan 10 soal lagi</a>}
-            {jumlahSalah > 0 && <a className="btn big" href="#/latihan?salah=1">🔁 Ulang {jumlahSalah} soal salah</a>}
+            <a className="btn primary big" href="/harian">{sudahSesi ? '✓ Sesi hari ini selesai' : '▶ Mulai sesi hari ini'}</a>
+            {sudahSesi && <a className="btn big" href="/latihan?cepat=1">Latihan 10 soal lagi</a>}
+            {jumlahSalah > 0 && <a className="btn big" href="/latihan?salah=1">🔁 Ulang {jumlahSalah} soal salah</a>}
           </div>
         </div>
         <ProgressRing nilai={hariJumlah} maks={TARGET_HARIAN} label="soal hari ini" />
@@ -87,7 +87,7 @@ export function Home() {
                   <li key={s.nama}><span>{s.nama}</span><span className="muted">{s.jumlah}</span></li>
                 ))}
               </ul>
-              <a className="btn small" href={`#/latihan?k=${k}`}>Latihan {k}</a>
+              <a className="btn small" href={`/latihan?k=${k}`}>Latihan {k}</a>
             </div>
           ))}
         </div>

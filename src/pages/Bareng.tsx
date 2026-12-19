@@ -23,11 +23,11 @@ export function RingkasBareng() {
   const { urut, sk } = hitung(data, hari);
   if (urut.length < 2) {
     return (
-      <a href="#/bareng" className="card mode"><h3>👫 Belajar bareng</h3><p className="muted small">Ajak pasangan daftar dengan alamat web yang sama untuk saling lihat skor dan streak.</p></a>
+      <a href="/bareng" className="card mode"><h3>👫 Belajar bareng</h3><p className="muted small">Ajak pasangan daftar dengan alamat web yang sama untuk saling lihat skor dan streak.</p></a>
     );
   }
   return (
-    <a href="#/bareng" className="card mode">
+    <a href="/bareng" className="card mode">
       <h3>👫 Streak bersama: {sk.streak} hari {sk.hariIniLengkap ? '✅' : ''}</h3>
       <p className="muted small">{urut.map((u) => `${u.nama} ${u.hariIni} soal hari ini`).join(' · ')}</p>
     </a>

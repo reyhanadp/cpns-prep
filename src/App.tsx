@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useLokasi } from './lib/router';
 import { Home } from './pages/Home';
 import { Latihan } from './pages/Latihan';
 import { Simulasi } from './pages/Simulasi';
@@ -14,16 +14,6 @@ import { BelajarTabs, TAB_BELAJAR } from './components/BelajarTabs';
 import { Login } from './components/Login';
 import { useAuth } from './lib/auth';
 import type { Kategori } from './data/types';
-
-function useHash() {
-  const [hash, setHash] = useState(location.hash || '#/');
-  useEffect(() => {
-    const on = () => { setHash(location.hash || '#/'); window.scrollTo(0, 0); };
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
-  }, []);
-  return hash;
-}
 
 // [bagian aktif, path tujuan, ikon, label]
 const NAV = [
@@ -42,8 +32,7 @@ export function App() {
 }
 
 function Isi({ email, peringatan, keluar }: { email: string; peringatan: string; keluar: () => void }) {
-  const hash = useHash();
-  const [path, query = ''] = hash.slice(1).split('?');
+  const { path, query } = useLokasi();
   const qs = new URLSearchParams(query);
   const k = qs.get('k') as Kategori | null;
   const inBelajar = TAB_BELAJAR.some(([p]) => p === path);
@@ -52,10 +41,10 @@ function Isi({ email, peringatan, keluar }: { email: string; peringatan: string;
   return (
     <>
       <header className="topbar">
-        <a className="brand" href="#/"><span className="logo">S</span>SKD CPNS</a>
+        <a className="brand" href="/"><span className="logo">S</span>SKD CPNS</a>
         <nav className="navlinks" aria-label="Menu utama">
           {NAV.map(([key, to, , label]) => (
-            <a key={key} href={`#${to}`} className={aktif(key) ? 'active' : ''} aria-current={aktif(key) ? 'page' : undefined}>{label}</a>
+            <a key={key} href={to} className={aktif(key) ? 'active' : ''} aria-current={aktif(key) ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
         <div className="right"><StatusBar /><ThemeToggle /><button className="iconbtn" onClick={keluar} aria-label={`Keluar (${email})`} title={`Keluar (${email})`}>🚪</button></div>
@@ -76,7 +65,7 @@ function Isi({ email, peringatan, keluar }: { email: string; peringatan: string;
       <Toasts />
       <nav className="bottomnav" aria-label="Menu utama (ponsel)">
         {NAV.map(([key, to, ikon, label]) => (
-          <a key={key} href={`#${to}`} className={aktif(key) ? 'active' : ''} aria-current={aktif(key) ? 'page' : undefined}><span className="i">{ikon}</span>{label}</a>
+          <a key={key} href={to} className={aktif(key) ? 'active' : ''} aria-current={aktif(key) ? 'page' : undefined}><span className="i">{ikon}</span>{label}</a>
         ))}
       </nav>
     </>
