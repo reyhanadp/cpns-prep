@@ -1,0 +1,73 @@
+/**
+ * Data SSCASN tidak punya kolom kota/provinsi: "lokasi formasi" hanya nama unit kerja
+ * (mis. "Kementerian Agama | UIN Alauddin Makassar | Fakultas ..."). Berkas ini menebak
+ * provinsi dari nama kota/kabupaten/kampus/rumah sakit yang tertulis di nama unit.
+ * Hasilnya perkiraan; unit yang tidak menyebut tempat dikelompokkan sebagai "Tidak tercantum".
+ */
+export const TIDAK_TERCANTUM = 'Tidak tercantum (instansi pusat, umumnya Jakarta)';
+
+// [provinsi, kata kunci...] — huruf kecil, dicocokkan sebagai kata utuh.
+const DAFTAR: [string, ...string[]][] = [
+  ['Aceh', 'aceh', 'banda aceh', 'lhokseumawe', 'langsa', 'sabang', 'meulaboh', 'syiah kuala', 'malikussaleh', 'teuku umar', 'ar-raniry', 'gayo', 'leuser', 'subulussalam', 'takengon', 'gunung leuser'],
+  ['Sumatera Utara', 'sumatera utara', 'sumut', 'medan', 'pematangsiantar', 'pematang siantar', 'binjai', 'tebing tinggi', 'padangsidimpuan', 'padang sidempuan', 'sibolga', 'tanjung balai', 'deli serdang', 'labuhanbatu', 'toba', 'nias', 'mandailing', 'karo', 'simalungun', 'asahan', 'langkat', 'batusangkar sumut', 'gunung sitoli'],
+  ['Sumatera Barat', 'sumatera barat', 'sumbar', 'padang', 'bukittinggi', 'payakumbuh', 'solok', 'pariaman', 'batusangkar', 'agam', 'pesisir selatan', 'sawahlunto', 'padang panjang', 'andalas', 'imam bonjol', 'mentawai', 'dharmasraya', 'pasaman', 'limapuluh kota', 'padangpanjang', 'siberut'],
+  ['Riau', 'riau', 'pekanbaru', 'dumai', 'siak', 'kampar', 'rokan', 'indragiri', 'bengkalis', 'pelalawan', 'kuantan singingi', 'meranti', 'tesso nilo', 'bukit tigapuluh'],
+  ['Kepulauan Riau', 'kepulauan riau', 'kepri', 'batam', 'tanjungpinang', 'tanjung pinang', 'bintan', 'karimun', 'natuna', 'lingga', 'anambas', 'raja ali haji'],
+  ['Kepulauan Riau', 'institut teknologi batam'],
+  ['Jambi', 'jambi', 'kerinci', 'muaro jambi', 'batanghari', 'sarolangun', 'merangin', 'bungo', 'tebo', 'tanjung jabung', 'berbak', 'kerinci seblat'],
+  ['Sumatera Selatan', 'sumatera selatan', 'sumsel', 'palembang', 'sriwijaya', 'indralaya', 'prabumulih', 'lubuklinggau', 'pagar alam', 'ogan', 'muara enim', 'musi', 'banyuasin', 'lahat', 'empat lawang', 'raden fatah', 'hoesin', 'sembilang'],
+  ['Kepulauan Bangka Belitung', 'bangka', 'belitung', 'pangkalpinang', 'pangkal pinang', 'tanjung pandan'],
+  ['Bengkulu', 'bengkulu', 'rejang lebong', 'curup', 'kepahiang', 'seluma', 'mukomuko', 'lebong'],
+  ['Lampung', 'lampung', 'bandar lampung', 'metro', 'pringsewu', 'pesawaran', 'tulang bawang', 'way kanan', 'way kambas', 'radin inten', 'raden intan', 'tanggamus', 'kotabumi', 'mesuji', 'institut teknologi sumatera', 'bukit barisan selatan'],
+  ['DKI Jakarta', 'dki jakarta', 'jakarta', 'dki', 'kepulauan seribu', 'daerah khusus jakarta'],
+  ['Banten', 'banten', 'serang', 'tangerang', 'tangerang selatan', 'cilegon', 'pandeglang', 'lebak', 'sultan ageng tirtayasa', 'universitas terbuka', 'ujung kulon', 'serpong'],
+  ['Jawa Barat', 'jawa barat', 'jabar', 'bandung', 'bogor', 'bekasi', 'depok', 'cirebon', 'sukabumi', 'tasikmalaya', 'cimahi', 'banjar', 'garut', 'cianjur', 'karawang', 'purwakarta', 'subang', 'indramayu', 'majalengka', 'kuningan', 'ciamis', 'sumedang', 'pangandaran', 'padjadjaran', 'sunan gunung djati', 'siliwangi', 'institut teknologi bandung', 'pendidikan indonesia', 'jatinangor', 'institut pertanian bogor', 'universitas indonesia', 'gunung gede', 'halimun', 'ciremai'],
+  ['Jawa Tengah', 'jawa tengah', 'jateng', 'semarang', 'surakarta', 'solo', 'salatiga', 'magelang', 'pekalongan', 'tegal', 'purwokerto', 'banyumas', 'cilacap', 'kudus', 'jepara', 'pati', 'klaten', 'boyolali', 'sukoharjo', 'karanganyar', 'sragen', 'wonogiri', 'kebumen', 'purworejo', 'wonosobo', 'banjarnegara', 'purbalingga', 'temanggung', 'kendal', 'batang', 'pemalang', 'brebes', 'demak', 'grobogan', 'blora', 'rembang', 'diponegoro', 'sebelas maret', 'jenderal soedirman', 'walisongo', 'negeri semarang', 'merapi merbabu', 'karimunjawa', 'universitas tidar'],
+  ['DI Yogyakarta', 'yogyakarta', 'jogja', 'sleman', 'bantul', 'kulon progo', 'gunungkidul', 'gadjah mada', 'sunan kalijaga', 'diy'],
+  ['Jawa Timur', 'jawa timur', 'jatim', 'surabaya', 'malang', 'sidoarjo', 'gresik', 'kediri', 'blitar', 'madiun', 'mojokerto', 'pasuruan', 'probolinggo', 'jember', 'banyuwangi', 'lamongan', 'tuban', 'bojonegoro', 'ngawi', 'magetan', 'ponorogo', 'pacitan', 'trenggalek', 'tulungagung', 'nganjuk', 'jombang', 'lumajang', 'situbondo', 'bondowoso', 'sampang', 'pamekasan', 'sumenep', 'bangkalan', 'batu', 'airlangga', 'brawijaya', 'sepuluh nopember', 'trunojoyo', 'bromo', 'meru betiri', 'baluran', 'alas purwo', 'madura', 'ampel'],
+  ['Bali', 'bali', 'denpasar', 'badung', 'gianyar', 'tabanan', 'klungkung', 'bangli', 'karangasem', 'buleleng', 'jembrana', 'singaraja', 'udayana', 'ganesha'],
+  ['Nusa Tenggara Barat', 'nusa tenggara barat', 'ntb', 'mataram', 'lombok', 'sumbawa', 'bima', 'dompu', 'sengkol', 'rinjani'],
+  ['Nusa Tenggara Timur', 'nusa tenggara timur', 'ntt', 'kupang', 'nusa cendana', 'ende', 'maumere', 'sikka', 'flores', 'manggarai', 'labuan bajo', 'sumba', 'belu', 'atambua', 'alor', 'rote', 'lembata', 'waingapu', 'timor tengah', 'ngada', 'bajawa', 'komodo', 'kelimutu'],
+  ['Kalimantan Barat', 'kalimantan barat', 'kalbar', 'pontianak', 'singkawang', 'sambas', 'ketapang', 'sintang', 'sanggau', 'sekadau', 'melawi', 'kapuas hulu', 'gunung palung', 'landak', 'mempawah', 'bengkayang', 'tanjungpura', 'betung kerihun', 'danau sentarum'],
+  ['Kalimantan Tengah', 'kalimantan tengah', 'kalteng', 'palangka raya', 'palangkaraya', 'sampit', 'kotawaringin', 'katingan', 'gunung mas', 'barito', 'kapuas', 'pulang pisau', 'lamandau', 'sukamara', 'seruyan', 'murung raya', 'tanjung puting', 'sebangau'],
+  ['Kalimantan Selatan', 'kalimantan selatan', 'kalsel', 'banjarmasin', 'banjarbaru', 'banjar', 'martapura', 'barabai', 'kandangan', 'rantau', 'tanah laut', 'tanah bumbu', 'kotabaru', 'balangan', 'tabalong', 'lambung mangkurat', 'antasari', 'hulu sungai', 'tapin', 'batola', 'barito kuala'],
+  ['Kalimantan Timur', 'institut teknologi kalimantan'],
+  ['Kalimantan Timur', 'kalimantan timur', 'kaltim', 'samarinda', 'balikpapan', 'bontang', 'kutai', 'berau', 'paser', 'penajam', 'mahakam', 'mulawarman', 'nusantara', 'ikn', 'tenggarong', 'sangatta'],
+  ['Kalimantan Utara', 'kalimantan utara', 'kaltara', 'tarakan', 'nunukan', 'malinau', 'bulungan', 'tana tidung', 'tanjung selor', 'borneo tarakan'],
+  ['Sulawesi Utara', 'sulawesi utara', 'sulut', 'manado', 'bitung', 'tomohon', 'kotamobagu', 'minahasa', 'sangihe', 'talaud', 'bolaang mongondow', 'sam ratulangi', 'bunaken', 'bogani'],
+  ['Gorontalo', 'gorontalo', 'boalemo', 'pohuwato', 'bone bolango'],
+  ['Sulawesi Tengah', 'sulawesi tengah', 'sulteng', 'palu', 'poso', 'luwuk', 'banggai', 'donggala', 'parigi', 'tolitoli', 'toli-toli', 'morowali', 'buol', 'sigi', 'tadulako', 'lore lindu', 'togean'],
+  ['Sulawesi Barat', 'sulawesi barat', 'sulbar', 'mamuju', 'majene', 'polewali', 'mamasa', 'pasangkayu'],
+  ['Sulawesi Selatan', 'sulawesi selatan', 'sulsel', 'makassar', 'parepare', 'palopo', 'gowa', 'maros', 'pangkep', 'bone', 'bulukumba', 'bantaeng', 'jeneponto', 'takalar', 'sinjai', 'soppeng', 'wajo', 'sidrap', 'sidenreng', 'pinrang', 'enrekang', 'tana toraja', 'toraja', 'luwu', 'selayar', 'barru', 'hasanuddin', 'alauddin', 'bawakaraeng', 'bantimurung', 'ujung pandang', 'taka bonerate'],
+  ['Sulawesi Tenggara', 'sulawesi tenggara', 'sultra', 'kendari', 'baubau', 'bau-bau', 'kolaka', 'konawe', 'buton', 'muna', 'wakatobi', 'bombana', 'halu oleo', 'rawa aopa'],
+  ['Maluku', 'maluku', 'ambon', 'tual', 'seram', 'buru', 'pattimura', 'saumlaki', 'aru', 'banda neira'],
+  ['Maluku Utara', 'maluku utara', 'malut', 'ternate', 'tidore', 'halmahera', 'sofifi', 'morotai', 'khairun', 'taliabu', 'sanana'],
+  ['Papua Barat', 'papua barat', 'manokwari', 'sorong', 'fakfak', 'kaimana', 'teluk bintuni', 'raja ampat', 'wondama', 'teluk wondama'],
+  ['Papua', 'papua', 'jayapura', 'cenderawasih', 'biak', 'merauke', 'mimika', 'timika', 'nabire', 'wamena', 'jayawijaya', 'yapen', 'sentani', 'musamus', 'asmat', 'mappi', 'boven digoel', 'lanny jaya', 'intan jaya', 'puncak jaya', 'yahukimo', 'dogiyai', 'paniai', 'deiyai', 'teluk cenderawasih', 'lorentz', 'wasur'],
+];
+
+type Entri = { prov: string; kunci: string };
+const entri: Entri[] = DAFTAR.flatMap(([prov, ...ks]) => ks.map((kunci) => ({ prov, kunci })));
+// Kata kunci terpanjang didahulukan agar "banda aceh" menang atas "aceh", "kepulauan riau" atas "riau".
+entri.sort((a, b) => b.kunci.length - a.kunci.length);
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const peta = new Map(entri.map((e) => [e.kunci, e.prov]));
+const RE = new RegExp(`(?<![\\p{L}\\d])(${entri.map((e) => esc(e.kunci)).join('|')})(?![\\p{L}\\d])`, 'giu');
+
+/** Cari tempat pertama yang disebut dalam teks lokasi. null jika tidak ada. */
+export function tebakWilayah(teks: string): { prov: string; tempat: string } | null {
+  RE.lastIndex = 0;
+  const m = RE.exec(teks);
+  if (!m) return null;
+  const tempat = m[1].toLowerCase();
+  const prov = peta.get(tempat);
+  return prov ? { prov, tempat: m[1] } : null;
+}
+
+export type InfoLokasi = { prov: string; teks: string }; // teks = bahan pencarian tambahan
+export function infoLokasi(lokasi: string[]): InfoLokasi[] {
+  return lokasi.map((l) => {
+    const w = /^Prov\. /.test(l) ? { prov: l.replace(/^Prov\. /, ''), tempat: l.replace(/^Prov\. /, '') } : tebakWilayah(l);
+    return w ? { prov: w.prov, teks: `${w.prov} ${w.tempat}`.toLowerCase() } : { prov: TIDAK_TERCANTUM, teks: '' };
+  });
+}

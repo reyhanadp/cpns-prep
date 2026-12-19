@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BIDANG, FILTER_AWAL, JENJANG, cari, prodiCocok, rupiah, type Dataset, type Filter } from '../lib/formasi';
 import { useStored } from '../lib/storage';
+import { TIDAK_TERCANTUM, infoLokasi } from '../lib/wilayah';
 
 const HALAMAN = 30;
 
@@ -20,7 +21,9 @@ export function Formasi() {
       .catch((e) => setErr(String(e.message ?? e)));
   }, []);
 
-  const hasil = useMemo(() => (d ? cari(d, f) : []), [d, f]);
+  const info = useMemo(() => (d ? infoLokasi(d.lokasi) : []), [d]);
+  const daftarProv = useMemo(() => [...new Set(info.map((i) => i.prov))].filter((p) => p !== TIDAK_TERCANTUM).sort(), [info]);
+  const hasil = useMemo(() => (d ? cari(d, f, info) : []), [d, f, info]);
   const prodiOk = useMemo(() => (d ? prodiCocok(d, f.jenjang, f.jurusan, f.bidang) : null), [d, f.jenjang, f.jurusan, f.bidang]);
   const totalKebutuhan = useMemo(() => hasil.reduce((a, h) => a + h.jumlah, 0), [hasil]);
   const set = (p: Partial<Filter>) => { setF({ ...f, ...p }); setTampil(HALAMAN); setBuka(null); };
@@ -51,10 +54,18 @@ export function Formasi() {
               {BIDANG.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
             </select>
           </label>
-          <label>Lokasi (opsional)
-            <input value={f.lokasi} onChange={(e) => set({ lokasi: e.target.value })} placeholder="mis. Yogyakarta, Kalimantan" />
+          <label>Provinsi (perkiraan)
+            <select value={f.provinsi} onChange={(e) => set({ provinsi: e.target.value })}>
+              <option value="">Semua provinsi</option>
+              {daftarProv.map((p) => <option key={p} value={p}>{p}</option>)}
+              <option value={TIDAK_TERCANTUM}>{TIDAK_TERCANTUM}</option>
+            </select>
+          </label>
+          <label>Kota / nama unit (opsional)
+            <input value={f.lokasi} onChange={(e) => set({ lokasi: e.target.value })} placeholder="mis. Bandung, Puskesmas, Balai" />
           </label>
         </div>
+        <p className="muted small">Data SSCASN tidak memuat kota/provinsi: "lokasi" hanya nama unit kerja. Provinsi di sini ditebak dari nama tempat dalam nama unit (kota, kabupaten, kampus, rumah sakit), jadi bisa kurang lengkap. Cek lokasi penempatan pasti di SSCASN.</p>
         {BIDANG.find((b) => b.id === f.bidang)?.jabatan && (
           <label className="check">
             <input type="checkbox" checked={f.inti} onChange={(e) => set({ inti: e.target.checked })} /> Hanya jabatan inti bidang ini (mis. Pranata Komputer, bukan Auditor/Statistisi)
@@ -133,6 +144,7 @@ export function Formasi() {
                   ))}
                 </ul>
                 <p className="muted small">Lokasi lengkap: {d.lokasi[lok]}</p>
+                <p className="muted small">Provinsi (perkiraan): {info[lok]?.prov}</p>
               </div>
             )}
           </article>

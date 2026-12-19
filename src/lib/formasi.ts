@@ -38,13 +38,14 @@ export type Filter = {
   jurusan: string;
   jabatan: string;
   lokasi: string;
+  provinsi: string; // '' = semua; nama provinsi hasil tebakan (lihat wilayah.ts)
   instansi: string;
   pengadaan: string;
   jenis: string;
   urut: 'kebutuhan' | 'gaji' | 'instansi';
   inti: boolean; // hanya jabatan inti bidang terpilih
 };
-export const FILTER_AWAL: Filter = { umur: '', bidang: '', jenjang: 'S-1', jurusan: '', jabatan: '', lokasi: '', instansi: '', pengadaan: 'CPNS', jenis: 'UMUM', urut: 'kebutuhan', inti: false };
+export const FILTER_AWAL: Filter = { umur: '', bidang: '', jenjang: 'S-1', jurusan: '', jabatan: '', lokasi: '', provinsi: '', instansi: '', pengadaan: 'CPNS', jenis: 'UMUM', urut: 'kebutuhan', inti: false };
 
 export const jenjangProdi = (p: string): string => {
   if (/^S-1\b/.test(p)) return 'S-1';
@@ -74,7 +75,8 @@ export function prodiCocok(d: Dataset, jenjang: string, jurusan: string, bidang 
 
 export type Hasil = { idx: number; jumlah: number; gajiMax: number };
 
-export function cari(d: Dataset, f: Filter): Hasil[] {
+/** info = hasil infoLokasi(d.lokasi): provinsi tebakan + teks pencarian tambahan per indeks lokasi. */
+export function cari(d: Dataset, f: Filter, info?: { prov: string; teks: string }[]): Hasil[] {
   const umur = f.umur ? Number(f.umur) : null;
   const prodi = prodiCocok(d, f.jenjang, f.jurusan, f.bidang);
   const kJab = kata(f.jabatan);
@@ -94,7 +96,8 @@ export function cari(d: Dataset, f: Filter): Hasil[] {
     if (prodi && !ps.some((p) => prodi.has(p))) return;
     if (kJab.length) { const j = d.jabatan[jab].toLowerCase(); if (!kJab.every((k) => j.includes(k))) return; }
     if (jabInti) { const j = d.jabatan[jab].toLowerCase(); if (!jabInti.some((k) => j.includes(k))) return; }
-    if (kLok.length) { const l = d.lokasi[lok].toLowerCase(); if (!kLok.every((k) => l.includes(k))) return; }
+    if (f.provinsi && info && info[lok].prov !== f.provinsi) return;
+    if (kLok.length) { const l = `${d.lokasi[lok]} ${info?.[lok].teks ?? ''}`.toLowerCase(); if (!kLok.every((k) => l.includes(k))) return; }
     hasil.push({ idx, jumlah, gajiMax: gmax });
   });
   if (f.urut === 'kebutuhan') hasil.sort((a, b) => b.jumlah - a.jumlah);

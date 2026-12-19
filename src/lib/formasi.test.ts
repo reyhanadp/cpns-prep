@@ -49,3 +49,15 @@ describe('formasi', () => {
     expect(cari(d, { ...A, jabatan: 'analis' }).map((h) => h.idx)).toEqual([0]);
   });
 });
+
+import { infoLokasi } from './wilayah';
+describe('cari lokasi', () => {
+  const d: Dataset = {
+    diambil: 'x', event: ['e'], pengadaan: ['CPNS'], jenis: ['UMUM'], instansi: ['K'], jabatan: ['Analis'], prodi: ['S-1 Informatika'],
+    lokasi: ['K | UIN Alauddin Makassar | Fakultas', 'K | KPPG Kelas II Bandung 2 | Subbagian', 'K | Sekretariat Jenderal'],
+    rows: [[0, 0, 0, 0, 0, 0, 1, 18, 35, 0, 0, [0]], [0, 0, 0, 0, 0, 1, 1, 18, 35, 0, 0, [0]], [0, 0, 0, 0, 0, 2, 1, 18, 35, 0, 0, [0]]],
+  };
+  const info = infoLokasi(d.lokasi);
+  it('filter provinsi', () => { expect(cari(d, { ...FILTER_AWAL, provinsi: 'Jawa Barat' }, info).map((h) => h.idx)).toEqual([1]); });
+  it('teks kota cocok lewat tebakan', () => { expect(cari(d, { ...FILTER_AWAL, lokasi: 'sulawesi selatan' }, info).map((h) => h.idx)).toEqual([0]); });
+});
