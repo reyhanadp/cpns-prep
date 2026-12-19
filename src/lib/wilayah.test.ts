@@ -29,3 +29,18 @@ describe('provinsi baru dan kabupaten', () => {
     ['PUSKESMAS Z KAB. TAPANULI SELATAN', 'Sumatera Utara'],
   ])('%s', (teks, prov) => { expect(tebakWilayah(teks)?.prov).toBe(prov); });
 });
+
+describe('unit khusus', () => {
+  it.each([
+    ['Kementerian Kehutanan | Direktorat Jenderal Planologi Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah V', 'Kalimantan Selatan'],
+    ['Kementerian Kehutanan | Direktorat Jenderal Planologi Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah XXI', 'Kalimantan Tengah'],
+    ['Kementerian Kehutanan | Direktorat Jenderal Pengelolaan Hutan Lestari | Balai Pengelolaan Hutan Lestari Wilayah I', 'Aceh'],
+    ['Kementerian Kehutanan | Direktorat Jenderal Pengelolaan Hutan Lestari | Balai Pengelolaan Hutan Lestari Wilayah III', 'Riau'],
+    ['Kementerian Kesehatan | Direktorat Jenderal Kesehatan Lanjutan | Rumah Sakit Jiwa Dr. Radjiman Wediodiningrat Lawang', 'Jawa Timur'],
+  ])('%s', (teks, prov) => { expect(tebakWilayah(teks)?.prov).toBe(prov); });
+  it('nomor wilayah lain tidak ikut', () => {
+    expect(tebakWilayah('Balai Pengelolaan Hutan Lestari Wilayah II')).toBeNull();
+    expect(tebakWilayah('Balai Pemantapan Kawasan Hutan Wilayah VI')).toBeNull();
+    expect(tebakWilayah('Balai Pemantapan Kawasan Hutan Wilayah XIV')).toBeNull();
+  });
+});

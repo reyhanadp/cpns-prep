@@ -58,8 +58,62 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const peta = new Map(entri.map((e) => [e.kunci, e.prov]));
 const RE = new RegExp(`(?<![\\p{L}\\d])(${entri.map((e) => esc(e.kunci)).join('|')})(?![\\p{L}\\d])`, 'giu');
 
+/**
+ * Unit yang namanya tidak memuat kota, tapi lokasinya diketahui (dari SK/peraturan Kementerian Kehutanan 2025,
+ * dokumen Kementerian, atau nama tempat yang dikenal). Nomor wilayah dicocokkan utuh (I tidak sama dengan II).
+ */
+const KHUSUS: [RegExp, string, string][] = [
+  [/teluk cendrawasih/i, 'Papua Barat', 'Manokwari'],
+  [/radjiman wediodiningrat/i, 'Jawa Timur', 'Lawang'],
+  [/aketajawe/i, 'Maluku Utara', 'Aketajawe'],
+  [/\bmanusela\b/i, 'Maluku', 'Manusela'],
+  [/manupeu tanah daru/i, 'Nusa Tenggara Timur', 'Manupeu'],
+  [/kayan mentarang/i, 'Kalimantan Utara', 'Kayan Mentarang'],
+  [/bukit baka/i, 'Kalimantan Barat', 'Bukit Baka'],
+  [/bukit tiga puluh/i, 'Riau', 'Bukit Tigapuluh'],
+  [/bukit dua belas/i, 'Jambi', 'Bukit Duabelas'],
+  [/gunung merbabu/i, 'Jawa Tengah', 'Merbabu'],
+  [/gunung merapi/i, 'DI Yogyakarta', 'Merapi'],
+  [/\btambora\b/i, 'Nusa Tenggara Barat', 'Tambora'],
+  [/singosari/i, 'Jawa Timur', 'Singosari'],
+  [/baturraden/i, 'Jawa Tengah', 'Baturraden'],
+  [/pelaihari/i, 'Kalimantan Selatan', 'Pelaihari'],
+  [/siborongborong/i, 'Sumatera Utara', 'Siborongborong'],
+  [/\bsembawa\b/i, 'Sumatera Selatan', 'Sembawa'],
+  [/cinagara/i, 'Jawa Barat', 'Bogor'],
+  [/veteriner wates/i, 'DI Yogyakarta', 'Wates'],
+  [/\bbinuang\b/i, 'Kalimantan Selatan', 'Binuang'],
+  [/lampulo/i, 'Aceh', 'Banda Aceh'],
+  [/pengawasan sumber daya kelautan dan perikanan benoa/i, 'Bali', 'Benoa'],
+  [/\btahuna\b/i, 'Sulawesi Utara', 'Tahuna'],
+  [/\bbelawan\b/i, 'Sumatera Utara', 'Belawan'],
+  [/aliran sungai tondano/i, 'Sulawesi Utara', 'Tondano'],
+  [/jeneberang saddang/i, 'Sulawesi Selatan', 'Jeneberang'],
+  [/ake malamo/i, 'Maluku Utara', 'Tidore'],
+  [/aliran sungai memberamo/i, 'Papua', 'Jayapura'],
+  [/aliran sungai kahayan/i, 'Kalimantan Tengah', 'Palangka Raya'],
+  [/aliran sungai ketahun/i, 'Bengkulu', 'Bengkulu'],
+  [/remu ransiki/i, 'Papua Barat Daya', 'Sorong'],
+  [/duriangkang/i, 'Kepulauan Riau', 'Batam'],
+  [/politeknik enjiniring pertanian/i, 'Banten', 'Serpong'],
+  [/pusdokkes polri|puslabfor|stik lemdiklat polri/i, 'DKI Jakarta', 'Jakarta'],
+  // Balai kehutanan bernomor wilayah (kedudukan menurut SK/dokumen Kementerian Kehutanan 2025)
+  [/pemantapan kawasan hutan wilayah v(?![iv])/i, 'Kalimantan Selatan', 'Banjarbaru'],
+  [/pemantapan kawasan hutan wilayah xviii/i, 'Aceh', 'Banda Aceh'],
+  [/pemantapan kawasan hutan wilayah xx(?![iv])/i, 'Lampung', 'Bandar Lampung'],
+  [/pemantapan kawasan hutan wilayah xxi(?![iv])/i, 'Kalimantan Tengah', 'Palangka Raya'],
+  [/pemantapan kawasan hutan wilayah xxii/i, 'Sulawesi Tenggara', 'Kendari'],
+  [/pengelolaan hutan lestari wilayah i(?![ivx])/i, 'Aceh', 'Banda Aceh'],
+  [/pengelolaan hutan lestari wilayah iii(?![ivx])/i, 'Riau', 'Pekanbaru'],
+  [/pengelolaan hutan lestari wilayah iv(?![ivx])/i, 'Jambi', 'Jambi'],
+  [/pengelolaan hutan lestari wilayah viii(?![ivx])/i, 'Kalimantan Barat', 'Pontianak'],
+  [/pengembangan sumber daya manusia wilayah vi(?![ivx])/i, 'Sulawesi Selatan', 'Makassar'],
+  [/pengembangan sumber daya manusia wilayah iv(?![ivx])/i, 'Jawa Barat', 'Kadipaten'],
+];
+
 /** Cari tempat pertama yang disebut dalam teks lokasi. null jika tidak ada. */
 export function tebakWilayah(teks: string): { prov: string; tempat: string } | null {
+  for (const [re, prov, tempat] of KHUSUS) if (re.test(teks)) return { prov, tempat };
   RE.lastIndex = 0;
   const m = RE.exec(teks);
   if (!m) return null;
