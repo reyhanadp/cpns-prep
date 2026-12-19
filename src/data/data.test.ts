@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { semuaSoal, soalPerKategori } from './index';
 import { hitungSkor, nilaiSoal } from '../lib/scoring';
+import { levelSoal, SEMUA_LEVEL } from './level';
 
 describe('bank soal', () => {
   it('id unik', () => {
@@ -74,5 +75,12 @@ describe('kartu hafalan', () => {
   it('id unik dan isi lengkap', () => {
     expect(new Set(KARTU.map((k) => k.id)).size).toBe(KARTU.length);
     for (const k of KARTU) { expect(k.depan.length, k.id).toBeGreaterThan(3); expect(k.belakang.length, k.id).toBeGreaterThan(3); }
+  });
+  it('tiap soal punya level 1-5 dan tiap kategori memuat semua level', () => {
+    for (const s of semuaSoal) expect(SEMUA_LEVEL, s.id).toContain(levelSoal[s.id]);
+    for (const k of ['TWK', 'TIU', 'TKP'] as const) {
+      const ada = new Set(soalPerKategori(k).map((s) => levelSoal[s.id]));
+      expect([...ada].sort(), k).toEqual(SEMUA_LEVEL);
+    }
   });
 });

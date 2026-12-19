@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { KATEGORI, daftarSubtes, semuaSoal } from '../data';
+import { NAMA_LEVEL, SEMUA_LEVEL, levelSoal, type Level } from '../data/level';
 import type { Kategori, Soal } from '../data/types';
 import { SoalCard } from '../components/SoalCard';
 import { nilaiMaksSoal, nilaiSoal } from '../lib/scoring';
@@ -14,6 +15,7 @@ export function Latihan({ kategoriAwal, langsung }: { kategoriAwal?: Kategori; l
   const [progres, setProgres] = useStored<Progres>(PROGRES_KEY, progresKosong());
   const [kat, setKat] = useState<Kategori | 'SEMUA'>(kategoriAwal ?? 'SEMUA');
   const [subtes, setSubtes] = useState<string>('SEMUA');
+  const [level, setLevel] = useState<Level | 0>(0); // 0 = semua level
   const [jumlah, setJumlah] = useState(20);
   const [acak, setAcak] = useState(true);
   const [hanyaSalah, setHanyaSalah] = useState(false);
@@ -27,9 +29,9 @@ export function Latihan({ kategoriAwal, langsung }: { kategoriAwal?: Kategori; l
   const kandidat = useMemo(
     () =>
       semuaSoal.filter(
-        (s) => (kat === 'SEMUA' || s.kategori === kat) && (subtes === 'SEMUA' || s.subtes === subtes) && (!hanyaSalah || progres.salah[s.id]),
+        (s) => (kat === 'SEMUA' || s.kategori === kat) && (subtes === 'SEMUA' || s.subtes === subtes) && (level === 0 || levelSoal[s.id] === level) && (!hanyaSalah || progres.salah[s.id]),
       ),
-    [kat, subtes, hanyaSalah, progres.salah],
+    [kat, subtes, level, hanyaSalah, progres.salah],
   );
 
   const mulai = (n = jumlah) => {

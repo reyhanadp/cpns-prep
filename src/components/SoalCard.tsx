@@ -1,3 +1,4 @@
+import { NAMA_LEVEL, levelSoal } from '../data/level';
 import type { Soal } from '../data/types';
 import { nilaiSoal } from '../lib/scoring';
 
@@ -24,6 +25,7 @@ export function SoalCard({ soal, nomor, dipilih, onPilih, reveal, ragu, onRagu }
       <header className="soal-head">
         <span className={`badge ${soal.kategori}`}>{soal.kategori}</span>
         <span className="muted">{soal.subtes}</span>
+        <span className={`badge lv lv${levelSoal[soal.id]}`} title="Perkiraan tingkat kesulitan relatif dalam subtes">{NAMA_LEVEL[levelSoal[soal.id]]}</span>
         <span className="spacer" />
         {onRagu && (
           <button className={`ragu ${ragu ? 'on' : ''}`} onClick={onRagu} type="button">
