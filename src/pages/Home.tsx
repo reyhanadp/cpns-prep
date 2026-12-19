@@ -43,7 +43,7 @@ export function Home() {
           <div className="row">
             <a className="btn primary big" href="#/harian">{sudahSesi ? '✓ Sesi hari ini selesai' : '▶ Mulai sesi hari ini'}</a>
             {sudahSesi && <a className="btn big" href="#/latihan?cepat=1">Latihan 10 soal lagi</a>}
-            {jumlahSalah > 0 && <a className="btn big" href="#/latihan">🔁 Ulang {jumlahSalah} soal salah</a>}
+            {jumlahSalah > 0 && <a className="btn big" href="#/latihan?salah=1">🔁 Ulang {jumlahSalah} soal salah</a>}
           </div>
         </div>
         <ProgressRing nilai={hariJumlah} maks={TARGET_HARIAN} label="soal hari ini" />

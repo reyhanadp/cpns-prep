@@ -63,7 +63,7 @@ function Isi({ email, peringatan, keluar }: { email: string; peringatan: string;
       <main className="container stack">
         {peringatan && <div className="card" role="alert" style={{ color: 'var(--warn)' }}>{peringatan}</div>}
         {inBelajar && <BelajarTabs path={path} />}
-        {path === '/latihan' ? <Latihan key={(k ?? 'x') + qs.get('cepat')} kategoriAwal={k ?? undefined} langsung={qs.get('cepat') === '1'} />
+        {path === '/latihan' ? <Latihan key={(k ?? 'x') + qs.get('cepat') + qs.get('salah')} kategoriAwal={k ?? undefined} langsung={qs.get('cepat') === '1'} ulangSalah={qs.get('salah') === '1'} />
           : path === '/hafalan' ? <Hafalan />
           : path === '/harian' ? <Harian />
           : path === '/bareng' ? <Bareng />

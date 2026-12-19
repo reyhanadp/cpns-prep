@@ -12,7 +12,7 @@ import { PROGRES_KEY, progresKosong, useStored, type Progres } from '../lib/stor
 
 const JUMLAH = [10, 20, 30, 50, 0]; // 0 = semua
 
-export function Latihan({ kategoriAwal, langsung }: { kategoriAwal?: Kategori; langsung?: boolean }) {
+export function Latihan({ kategoriAwal, langsung, ulangSalah }: { kategoriAwal?: Kategori; langsung?: boolean; ulangSalah?: boolean }) {
   const [progres, setProgres] = useStored<Progres>(PROGRES_KEY, progresKosong());
   const [kat, setKat] = useState<Kategori | 'SEMUA'>(kategoriAwal ?? 'SEMUA');
   const [subtes, setSubtes] = useState<string>('SEMUA');
@@ -45,7 +45,13 @@ export function Latihan({ kategoriAwal, langsung }: { kategoriAwal?: Kategori; l
     setXpTerakhir(null);
   };
 
-  useEffect(() => { if (langsung) mulai(10); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (ulangSalah) {
+      const list = shuffle(semuaSoal.filter((s) => progres.salah[s.id]));
+      if (list.length) { setSesi(list); setIdx(0); setJawab({}); setCombo(0); setXpTerakhir(null); }
+      else setHanyaSalah(true);
+    } else if (langsung) mulai(10);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pilih = (s: Soal, i: number) => {
     if (jawab[s.id] !== undefined) return;
