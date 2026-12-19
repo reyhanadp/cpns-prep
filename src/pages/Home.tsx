@@ -4,11 +4,15 @@ import { ProgressRing } from '../components/ProgressRing';
 import { BADGES, TARGET_HARIAN, hariIni, levelDari, resetGame, useGame } from '../lib/game';
 import { PASSING_GRADE, JUMLAH_SIMULASI, NILAI_MAKS } from '../lib/scoring';
 import { PROGRES_KEY, progresKosong, useStored, type Progres } from '../lib/storage';
+import { NAMA_LEVEL } from '../data/level';
+import { useKemampuan } from '../lib/adaptif';
+import { RingkasBareng } from './Bareng';
 
 const MODE = [
   ['#/latihan', '📝', 'Latihan soal', 'Pilih jenis soal, langsung lihat pembahasan.'],
   ['#/hafalan', '📇', 'Kartu hafalan', 'Pasal, tanggal, dan rumus dengan trik mengingat.'],
-  ['#/harian', '🎯', 'Tantangan harian', '10 soal baru tiap hari. Jaga streak-mu.'],
+  ['#/harian', '🎯', 'Sesi hari ini', '10 soal pas level-mu + ulang yang pernah salah.'],
+  ['#/bareng', '👫', 'Belajar bareng', 'Skor mingguan dan streak berdua.'],
   ['#/survival', '❤️', 'Mode Survival', '3 nyawa, 30 detik per soal. Seberapa jauh?'],
   ['#/simulasi', '⏱️', 'Simulasi SKD', '110 soal, 100 menit, seperti ujian asli.'],
   ['#/formasi', '🔎', 'Cari formasi', 'Filter formasi sesuai umur dan bidang Anda.'],
@@ -17,6 +21,8 @@ const MODE = [
 export function Home() {
   const [progres] = useStored<Progres>(PROGRES_KEY, progresKosong());
   const g = useGame();
+  const kemampuan = useKemampuan();
+  const sudahSesi = g.harianSelesaiTanggal === hariIni();
   const hariJumlah = g.harianTanggal === hariIni() ? g.harianJumlah : 0;
   const dijawab = Object.keys(progres.benar).length + Object.keys(progres.salah).length;
   const jumlahSalah = Object.keys(progres.salah).length;
@@ -35,12 +41,25 @@ export function Home() {
             </p>
           </div>
           <div className="row">
-            <a className="btn primary big" href="#/latihan?cepat=1">▶ {baru ? 'Mulai 10 soal' : 'Lanjut 10 soal'}</a>
+            <a className="btn primary big" href="#/harian">{sudahSesi ? '✓ Sesi hari ini selesai' : '▶ Mulai sesi hari ini'}</a>
+            {sudahSesi && <a className="btn big" href="#/latihan?cepat=1">Latihan 10 soal lagi</a>}
             {jumlahSalah > 0 && <a className="btn big" href="#/latihan">🔁 Ulang {jumlahSalah} soal salah</a>}
           </div>
         </div>
         <ProgressRing nilai={hariJumlah} maks={TARGET_HARIAN} label="soal hari ini" />
       </section>
+
+      <section className="card stack">
+        <h3>Level kemampuan</h3>
+        <div className="row">
+          {(['TWK', 'TIU', 'TKP'] as const).map((k) => (
+            <span key={k} className={`badge lv lv${kemampuan[k].lv}`}>{k}: {NAMA_LEVEL[kemampuan[k].lv]}</span>
+          ))}
+        </div>
+        <p className="muted small">Jawab benar ≥ 5 dari 6 soal selevel, tingkat naik sendiri. Terlalu sulit, turun otomatis.</p>
+      </section>
+
+      <RingkasBareng />
 
       <section className="stack">
         <h2>Pilih cara belajar</h2>

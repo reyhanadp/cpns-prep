@@ -163,3 +163,6 @@ table { width: 100%; border-collapse: collapse; } th, td { text-align: left; pad
 }
 
 .badge.lv1 { color: var(--ok); background: var(--ok-soft, var(--surface-2)); } .badge.lv2 { color: var(--ok); } .badge.lv3 { color: var(--warn); } .badge.lv4 { color: var(--bad); } .badge.lv5 { color: #fff; background: var(--bad); }
+
+.lvnaik { color: var(--ok); font-weight: 700; }
+.lvturun { color: var(--warn); font-weight: 700; }

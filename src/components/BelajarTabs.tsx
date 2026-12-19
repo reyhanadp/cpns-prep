@@ -1,7 +1,8 @@
 export const TAB_BELAJAR = [
   ['/latihan', '📝 Latihan soal'],
   ['/hafalan', '📇 Hafalan'],
-  ['/harian', '🎯 Harian'],
+  ['/harian', '🎯 Sesi hari ini'],
+  ['/bareng', '👫 Bareng'],
   ['/survival', '❤️ Survival'],
 ] as const;
 

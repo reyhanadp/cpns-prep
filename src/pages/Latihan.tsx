@@ -6,6 +6,7 @@ import { SoalCard } from '../components/SoalCard';
 import { nilaiMaksSoal, nilaiSoal } from '../lib/scoring';
 import { shuffle } from '../lib/shuffle';
 import { catatJawaban, catatSesiSempurna } from '../lib/game';
+import { bagusAdaptif, catatAdaptif } from '../lib/adaptif';
 import { useShortcuts } from '../lib/useShortcuts';
 import { PROGRES_KEY, progresKosong, useStored, type Progres } from '../lib/storage';
 
@@ -53,6 +54,7 @@ export function Latihan({ kategoriAwal, langsung }: { kategoriAwal?: Kategori; l
     const c = bagus ? combo + 1 : 0;
     setCombo(c);
     setXpTerakhir(catatJawaban(bagus, c));
+    catatAdaptif(s, bagusAdaptif(s, i));
     setProgres((p) => {
       const benar = { ...p.benar };
       const salah = { ...p.salah };

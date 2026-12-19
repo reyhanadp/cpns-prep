@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { tulis, hapusKey } from './sync';
+import { laporAktivitas } from './bareng';
 
 export type Stat = {
   xp: number;
@@ -7,6 +8,7 @@ export type Stat = {
   hariTerakhir: string; // YYYY-MM-DD terakhir aktif
   harianTanggal: string; // tanggal penghitung target harian
   harianJumlah: number; // soal dijawab hari ini
+  xpHari: number; // XP didapat hari ini
   totalJawab: number;
   totalBenar: number;
   bestCombo: number;
@@ -24,7 +26,7 @@ export const hariIni = () => new Date().toLocaleDateString('sv-SE');
 const kemarin = () => new Date(Date.now() - 86400000).toLocaleDateString('sv-SE');
 
 const awal = (): Stat => ({
-  xp: 0, streak: 0, hariTerakhir: '', harianTanggal: '', harianJumlah: 0, totalJawab: 0, totalBenar: 0,
+  xp: 0, streak: 0, hariTerakhir: '', harianTanggal: '', harianJumlah: 0, xpHari: 0, totalJawab: 0, totalBenar: 0,
   bestCombo: 0, bestSurvival: 0, simulasiLolos: 0, harianSelesai: 0, harianSelesaiTanggal: '', sesiSempurna: 0, badges: {},
 });
 
@@ -69,7 +71,7 @@ let notifs: Notif[] = [];
 let nid = 0;
 const nsubs = new Set<() => void>();
 export const useNotif = () => useSyncExternalStore((f) => { nsubs.add(f); return () => nsubs.delete(f); }, () => notifs);
-const kirim = (teks: string, ikon: string) => {
+export const kirimNotif = (teks: string, ikon: string) => {
   const n = { id: ++nid, teks, ikon };
   notifs = [...notifs, n];
   nsubs.forEach((f) => f());
@@ -77,23 +79,27 @@ const kirim = (teks: string, ikon: string) => {
 };
 
 function simpan(next: Stat, lvLama: number) {
+  const h = hariIni();
+  if (next.harianTanggal !== h) next = { ...next, harianTanggal: h, harianJumlah: 0, xpHari: 0 };
+  if (next.xp > state.xp) next = { ...next, xpHari: next.xpHari + (next.xp - state.xp) };
   for (const b of BADGES) {
     if (!next.badges[b.id] && b.ok(next)) {
       next = { ...next, badges: { ...next.badges, [b.id]: Date.now() } };
-      kirim(`Lencana baru: ${b.nama}`, b.ikon);
+      kirimNotif(`Lencana baru: ${b.nama}`, b.ikon);
     }
   }
   const lvBaru = levelDari(next.xp);
-  if (lvBaru > lvLama) kirim(`Naik ke level ${lvBaru}!`, '🚀');
+  if (lvBaru > lvLama) kirimNotif(`Naik ke level ${lvBaru}!`, '🚀');
   state = next;
   tulis(KEY, JSON.stringify(state));
+  laporAktivitas(state.harianTanggal, state.harianJumlah, state.xpHari);
   subs.forEach((f) => f());
 }
 
 function segarkanHari(s: Stat): Stat {
   const h = hariIni();
   let n = s;
-  if (n.harianTanggal !== h) n = { ...n, harianTanggal: h, harianJumlah: 0 };
+  if (n.harianTanggal !== h) n = { ...n, harianTanggal: h, harianJumlah: 0, xpHari: 0 };
   if (n.hariTerakhir !== h) n = { ...n, streak: n.hariTerakhir === kemarin() ? n.streak + 1 : 1, hariTerakhir: h };
   return n;
 }
@@ -107,7 +113,7 @@ export function catatJawaban(benar: boolean, combo: number): number {
     { ...s, xp: s.xp + xp, totalJawab: s.totalJawab + 1, totalBenar: s.totalBenar + (benar ? 1 : 0), harianJumlah: s.harianJumlah + 1, bestCombo: Math.max(s.bestCombo, combo) },
     levelDari(state.xp),
   );
-  if (harianLama + 1 === TARGET_HARIAN) kirim(`Target harian ${TARGET_HARIAN} soal tercapai!`, '✅');
+  if (harianLama + 1 === TARGET_HARIAN) kirimNotif(`Target harian ${TARGET_HARIAN} soal tercapai!`, '✅');
   return xp;
 }
 export const catatSesiSempurna = () => simpan({ ...state, sesiSempurna: state.sesiSempurna + 1 }, levelDari(state.xp));

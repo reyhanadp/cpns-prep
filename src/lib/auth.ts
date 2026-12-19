@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { bersihkanLokal, setUser, tarikData } from './sync';
 import { muatUlangGame } from './game';
+import { muatUlangAdaptif } from './adaptif';
 
 export type Fase = 'memuat' | 'keluar' | 'siap';
 
@@ -32,6 +33,7 @@ export function useAuth() {
         setPeringatan('Tidak bisa sinkron ke server. Progres hanya tersimpan di perangkat ini untuk sementara.');
       }
       muatUlangGame();
+      muatUlangAdaptif();
       setFase('siap');
     };
     void supabase.auth.getSession().then(({ data }) => terapkan(data.session));
@@ -44,6 +46,7 @@ export function useAuth() {
   const keluar = async () => {
     await bersihkanLokal();
     muatUlangGame();
+    muatUlangAdaptif();
     await supabase.auth.signOut();
   };
 

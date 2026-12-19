@@ -7,6 +7,7 @@ import { Harian } from './pages/Harian';
 import { Survival } from './pages/Survival';
 import { Formasi } from './pages/Formasi';
 import { Hafalan } from './pages/Hafalan';
+import { Bareng } from './pages/Bareng';
 import { StatusBar, Toasts } from './components/StatusBar';
 import { ThemeToggle } from './components/ThemeToggle';
 import { BelajarTabs, TAB_BELAJAR } from './components/BelajarTabs';
@@ -65,6 +66,7 @@ function Isi({ email, peringatan, keluar }: { email: string; peringatan: string;
         {path === '/latihan' ? <Latihan key={(k ?? 'x') + qs.get('cepat')} kategoriAwal={k ?? undefined} langsung={qs.get('cepat') === '1'} />
           : path === '/hafalan' ? <Hafalan />
           : path === '/harian' ? <Harian />
+          : path === '/bareng' ? <Bareng />
           : path === '/survival' ? <Survival />
           : path === '/simulasi' ? <Simulasi />
           : path === '/formasi' ? <Formasi />

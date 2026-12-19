@@ -1,13 +1,14 @@
 import { supabase } from './supabase';
 
 /** Key localStorage yang disinkronkan ke akun. Tema sengaja tidak ikut (preferensi per perangkat). */
-export const SYNC_KEYS = ['cpns-progres', 'cpns-riwayat', 'cpns-hafalan', 'cpns-game', 'cpns-formasi-filter-v2'];
+export const SYNC_KEYS = ['cpns-progres', 'cpns-riwayat', 'cpns-hafalan', 'cpns-game', 'cpns-formasi-filter-v2', 'cpns-adaptif', 'cpns-sesi'];
 
 let userId: string | null = null;
 const antrean = new Map<string, string | null>(); // key -> nilai JSON (null = hapus)
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 export function setUser(id: string | null) { userId = id; }
+export const getUser = () => userId;
 
 async function kirim() {
   timer = undefined;
