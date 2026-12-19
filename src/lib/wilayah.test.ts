@@ -19,3 +19,13 @@ describe('tebakWilayah', () => {
   });
   it('tidak cocok di tengah kata (balai bukan bali)', () => { expect(tebakWilayah('Balai Pembalian Nasional')).toBeNull(); });
 });
+
+describe('provinsi baru dan kabupaten', () => {
+  it.each([
+    ['PUSKESMAS X KAB. TOLIKARA', 'Papua Pegunungan'],
+    ['KPPG Kelas II Sorong', 'Papua Barat Daya'],
+    ['PUSKESMAS Y KAB. KAUR', 'Bengkulu'],
+    ['Universitas Musamus Merauke', 'Papua Selatan'],
+    ['PUSKESMAS Z KAB. TAPANULI SELATAN', 'Sumatera Utara'],
+  ])('%s', (teks, prov) => { expect(tebakWilayah(teks)?.prov).toBe(prov); });
+});
